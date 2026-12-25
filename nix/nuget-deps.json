@@ -15,9 +15,19 @@
     "hash": "sha256-6wx06tjSKWQOlX2czdp6Wh0nuwVapx5qf/s8Qj5we40="
   },
   {
+    "pname": "Avalonia.Controls.ColorPicker",
+    "version": "11.3.22",
+    "hash": "sha256-YNd6nxOCo+DkKXiZ179lyj3+UaxegsGljEOqmTjImHw="
+  },
+  {
     "pname": "Avalonia.Desktop",
     "version": "11.3.22",
     "hash": "sha256-exGUplIWkvYlQHInN1H+zbA0iqDL5klSJ2+2AtsOXV4="
+  },
+  {
+    "pname": "Avalonia.Diagnostics",
+    "version": "11.3.22",
+    "hash": "sha256-ItdTNiAbNHihGwbs3Njba3U9dcqoXrxMiZjyvURLMWI="
   },
   {
     "pname": "Avalonia.Fonts.Inter",
@@ -48,6 +58,11 @@
     "pname": "Avalonia.Themes.Fluent",
     "version": "11.3.22",
     "hash": "sha256-bOYYnO8sFSoyqKFIrX8kAXUoyPHCvcK7CekM5wXFHWQ="
+  },
+  {
+    "pname": "Avalonia.Themes.Simple",
+    "version": "11.3.22",
+    "hash": "sha256-zlNolCy8YBIQSiJD1DWX39aSwHutqa7taDUURC/UDG0="
   },
   {
     "pname": "Avalonia.Win32",
@@ -96,13 +111,8 @@
   },
   {
     "pname": "Microsoft.Windows.SDK.NET.Ref",
-    "version": "10.0.19041.87",
-    "hash": "sha256-pABXsJoT7+3oQ7UYmDnnPgTQE9XGQg9FtgCavI3boiA="
-  },
-  {
-    "pname": "Microsoft.WindowsDesktop.App.Ref",
-    "version": "10.0.16",
-    "hash": "sha256-dgFwC18CATKKTzPVcmB65wwaBBp11hjL1zRAMXgBdew="
+    "version": "10.0.19041.57",
+    "hash": "sha256-kLGPLPfXoj9bC/4rhtjdpFiBSB9nfONuzK9umrULa0s="
   },
   {
     "pname": "SkiaSharp",
