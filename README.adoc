@@ -1,10 +1,16 @@
-= image:docs/animated_logo.gif[Keyko animated logo,width=140] Keyko ♡
 :toc: macro
 :toclevels: 2
 :sectanchors:
 :sectlinks:
 :icons: font
 :figure-caption!:
+
+++++
+<div align="center">
+  <p><a href="docs/animated_logo.gif"><img src="docs/animated_logo.gif" width="140" alt="Keyko animated logo" /></a></p>
+  <h1>Keyko ♡</h1>
+</div>
+++++
 
 A cozy, pastel, *global hotkey launcher* for Windows — press a key combination anywhere and make something happen: launch an app, open a folder, paste a snippet, run a key sequence or a PowerShell script, fire a webhook, mute your mic, lock your PC…
 
