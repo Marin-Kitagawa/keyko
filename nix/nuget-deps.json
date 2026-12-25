@@ -115,6 +115,11 @@
     "hash": "sha256-kLGPLPfXoj9bC/4rhtjdpFiBSB9nfONuzK9umrULa0s="
   },
   {
+    "pname": "Microsoft.WindowsDesktop.App.Ref",
+    "version": "10.0.16",
+    "hash": "sha256-dgFwC18CATKKTzPVcmB65wwaBBp11hjL1zRAMXgBdew="
+  },
+  {
     "pname": "SkiaSharp",
     "version": "2.88.9",
     "hash": "sha256-jZ/4nVXYJtrz9SBf6sYc/s0FxS7ReIYM4kMkrhZS+24="
