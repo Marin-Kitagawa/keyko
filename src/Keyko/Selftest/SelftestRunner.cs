@@ -29,16 +29,18 @@ public static class SelftestRunner
     public static void Begin(MainWindow main)
     {
         var args = App.CliArgs;
+        LogicChecks.Run();
         var i = Array.IndexOf(args, "--selftest");
-        var paths = args.Skip(i + 1).ToArray();
+        var paths = args.Skip(i + 1).Where(p => !p.StartsWith("--")).ToArray();
         _ = RunAsync(main,
             paths.Length > 0 ? paths[0] : "selftest-main.png",
             paths.Length > 1 ? paths[1] : "selftest-editor.png",
             paths.Length > 2 ? paths[2] : "selftest-settings.png",
-            paths.Length > 3 ? paths[3] : "selftest-about.png");
+            paths.Length > 3 ? paths[3] : "selftest-about.png",
+            paths.Length > 4 ? paths[4] : null);
     }
 
-    private static async Task RunAsync(MainWindow main, string outMain, string outEditor, string outSettings, string outAbout)
+    private static async Task RunAsync(MainWindow main, string outMain, string outEditor, string outSettings, string outAbout, string? outInsights)
     {
         try
         {
@@ -52,6 +54,10 @@ public static class SelftestRunner
             vm.SetPage(NavPage.Settings);
             await Task.Delay(500);
             Shot(main, outSettings);
+
+            vm.SetPage(NavPage.Insights);
+            await Task.Delay(500);
+            if (outInsights is not null) Shot(main, outInsights);
 
             vm.SetPage(NavPage.About);
             await Task.Delay(500);

@@ -51,6 +51,81 @@ public static class KeySequenceEngine
         for (int i = 1; i <= 24; i++) Keys[$"f{i}"] = (ushort)(0x70 + i - 1);
     }
 
+    /// <summary>Types plain text literally via Unicode SendInput (no token parsing).</summary>
+    public static void SendText(string text)
+    {
+        if (string.IsNullOrEmpty(text)) return;
+        var shiftEnter = AppServices.Config?.Settings.ExpansionShiftEnterNewline == true;
+        var batch = new List<Native.INPUT>(text.Length * 2);
+        void Flush()
+        {
+            if (batch.Count == 0) return;
+            Native.SendInput((uint)batch.Count, batch.ToArray(), Marshal.SizeOf<Native.INPUT>());
+            batch.Clear();
+        }
+        for (int i = 0; i < text.Length; i++)
+        {
+            char c = text[i];
+            if (c == '\r' || c == '\n')
+            {
+                if (c == '\r' && i + 1 < text.Length && text[i + 1] == '\n') i++;
+                Flush();
+                if (shiftEnter)
+                {
+                    batch.Add(Vk(0x10, 0x2A, false)); // Shift down
+                    batch.Add(Vk(0x0D, 0x1C, false)); batch.Add(Vk(0x0D, 0x1C, true)); // Enter
+                    batch.Add(Vk(0x10, 0x2A, true));  // Shift up
+                }
+                else
+                {
+                    batch.Add(Vk(0x0D, 0x1C, false)); batch.Add(Vk(0x0D, 0x1C, true)); // Enter
+                }
+                Flush();
+                System.Threading.Thread.Sleep(8);
+                continue;
+            }
+            if (c == '\t')
+            {
+                Flush();
+                batch.Add(Vk(0x09, 0x0F, false)); batch.Add(Vk(0x09, 0x0F, true)); // Tab
+                Flush();
+                continue;
+            }
+            if (char.IsHighSurrogate(c) && i + 1 < text.Length && char.IsLowSurrogate(text[i + 1]))
+            {
+                batch.Add(Uni(c, false));
+                batch.Add(Uni(text[i + 1], false));
+                batch.Add(Uni(text[i + 1], true));
+                batch.Add(Uni(c, true));
+                i++;
+            }
+            else
+            {
+                batch.Add(Uni(c, false));
+                batch.Add(Uni(c, true));
+            }
+            if (batch.Count >= 40) Flush();
+        }
+        Flush();
+    }
+
+    private static Native.INPUT Vk(ushort vk, ushort scan, bool up)
+    {
+        var inp = new Native.INPUT { type = Native.INPUT_KEYBOARD };
+        inp.U.ki.wVk = vk;
+        inp.U.ki.wScan = scan;
+        inp.U.ki.dwFlags = up ? Native.KEYEVENTF_KEYUP : 0;
+        return inp;
+    }
+
+    private static Native.INPUT Uni(char c, bool up)
+    {
+        var inp = new Native.INPUT { type = Native.INPUT_KEYBOARD };
+        inp.U.ki.wScan = (ushort)c;
+        inp.U.ki.dwFlags = Native.KEYEVENTF_UNICODE | (up ? Native.KEYEVENTF_KEYUP : 0);
+        return inp;
+    }
+
     public static void Send(string sequence)
     {
         if (string.IsNullOrEmpty(sequence)) return;

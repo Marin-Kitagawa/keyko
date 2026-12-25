@@ -21,8 +21,9 @@ public partial class ShortcutEditorWindow : Window
     public ShortcutEditorWindow()
     {
         InitializeComponent();
+        UiTheme.TagWindow(this);
         Opened += OnFirstOpened;
-        Closed += (_, _) => GlassService.Changed -= OnGlassChanged;
+        Closed += (_, _) => { GlassService.Changed -= OnGlassChanged; UiTheme.ThemeApplied -= ApplySkinChrome; };
         CloseBtn.Click += (_, _) => Close();
         CancelBtn.Click += (_, _) => Close();
         SaveBtn.Click += OnSave;
@@ -59,7 +60,8 @@ public partial class ShortcutEditorWindow : Window
     {
         GlassService.ApplyTo(Acrylic.Material!, AppServices.Config.Settings);
         GlassService.Changed += OnGlassChanged;
-        if (App.IsSelftest) BaseWallpaper.IsVisible = true;
+        UiTheme.ThemeApplied += ApplySkinChrome;
+        ApplySkinChrome();
 
         if (TryGetPlatformHandle()?.Handle is { } hwnd)
             Native.RoundCorners(hwnd);
@@ -70,6 +72,14 @@ public partial class ShortcutEditorWindow : Window
             nameBox.Focus();
         else
             Recorder.Focus();
+    }
+
+    /// <summary>Classic = acrylic glass; pastel themes = opaque theme-coloured gradient backdrop.</summary>
+    private void ApplySkinChrome()
+    {
+        bool classic = UiTheme.IsClassic;
+        Acrylic.IsVisible = classic;
+        BaseWallpaper.IsVisible = !classic || App.IsSelftest;
     }
 
     private void OnGlassChanged()

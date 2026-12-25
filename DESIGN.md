@@ -29,11 +29,16 @@ Three families, three jobs — nothing else:
 
 | Role | Face | Notes |
 | --- | --- | --- |
-| Brand + page titles | Lavishly Yours (script) | Titlebar wordmark, page h1, editor title ONLY. Never nav labels, buttons, data. |
-| Everything else | Playfair Display | Regular for body/names/buttons; italic for whisper/meta text; NO bold weights (user banned them) |
-| Keycaps + code | Fira Code | Hotkey badges and script editors only |
+| Brand + headings | Parisienne (script) | Titlebar wordmark, page h1, section h2, sidebar nav labels, editor title. |
+| Everything else | Pristina (Windows system font) | Regular for body, names, buttons, toggles; falls back to Inter / Segoe UI where Pristina is absent; NO bold weights (user banned them) |
+| Meta + whisper text | Ruthie (script) | `.ter` helper lines, shortcut descriptions, toast subtitles. Runs small — keep at 12.5px or larger where space allows. |
+| Keycaps + code | Tangerine | Hotkey badges and script editors only. Runs small, so keycaps are set at 16px and script fields at 17px. |
 
-Scale (fixed, ratio ≈1.2): 34 h1 · 23 dialog title · 16 section header · 14 body ·
+All four faces were swapped in at the user's request (v1.5): Parisienne, Ruthie and Tangerine
+are bundled (SIL OFL) from `Assets/Fonts`; Pristina is a Windows system font referenced by
+family name and never copied into the repo (see `Assets/Fonts/FONT-LICENSES.md`).
+
+Scale (fixed, ratio ≈1.2): 36 h1 · 22 dialog title · 20 h2 · 14–16 body ·
 12.5 meta · 11 caption. Body measure ≤75ch.
 
 ## Icons

@@ -3,7 +3,7 @@
 
   <!-- ============ base typography ============ -->
   <Style Selector="Window">
-    <Setter Property="FontFamily" Value="avares://Keyko/Assets/Fonts/PlayfairDisplay.ttf#Playfair Display, fonts:Inter#Inter, Segoe UI Variable Display, Segoe UI" />
+    <Setter Property="FontFamily" Value="{StaticResource BodyFont}" />
     <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
   </Style>
 
@@ -26,12 +26,12 @@
   </Style>
 
   <Style Selector="TextBlock.h1">
-    <Setter Property="FontSize" Value="34" />
-    <Setter Property="FontFamily" Value="avares://Keyko/Assets/Fonts/LavishlyYours-Regular.ttf#Lavishly Yours" />
+    <Setter Property="FontSize" Value="36" />
+    <Setter Property="FontFamily" Value="{StaticResource HeadingFont}" />
   </Style>
 
   <Style Selector="TextBlock.h2">
-    <Setter Property="FontSize" Value="16" />
+    <Setter Property="FontSize" Value="20" />
     <Setter Property="FontWeight" Value="Normal" />
     <Setter Property="FontFamily" Value="{StaticResource HeadingFont}" />
   </Style>
@@ -94,7 +94,7 @@
   <Style Selector="Border.kbd > TextBlock">
     <Setter Property="FontFamily" Value="{StaticResource KeycapFont}" />
     <Setter Property="FontWeight" Value="Medium" />
-    <Setter Property="FontSize" Value="11.5" />
+    <Setter Property="FontSize" Value="16" />
     <Setter Property="Foreground" Value="{StaticResource KbdText}" />
   </Style>
 
@@ -195,14 +195,14 @@
 
   <Style Selector="Button.primary">
     <Setter Property="Background" Value="{StaticResource AccentGradient}" />
-    <Setter Property="Foreground" Value="White" />
+    <Setter Property="Foreground" Value="{StaticResource AccentForeground}" />
     <Setter Property="CornerRadius" Value="12" />
     <Setter Property="MinHeight" Value="38" />
   </Style>
 
   <Style Selector="Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
     <Setter Property="Background" Value="{StaticResource AccentGradientHover}" />
-    <Setter Property="Foreground" Value="White" />
+    <Setter Property="Foreground" Value="{StaticResource AccentForeground}" />
   </Style>
 
   <Style Selector="Button.ghost">
@@ -293,7 +293,7 @@
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="BorderBrush" Value="Transparent" />
     <Setter Property="CornerRadius" Value="12" />
-    <Setter Property="Padding" Value="10,7" />
+    <Setter Property="Padding" Value="7,6" />
     <Setter Property="MinHeight" Value="34" />
     <Setter Property="Foreground" Value="{StaticResource TextSecondary}" />
   </Style>
@@ -452,6 +452,181 @@
   <!-- transitions for page content -->
   <Style Selector="TransitioningContentControl">
     <Setter Property="Background" Value="Transparent" />
+  </Style>
+
+
+  <!-- ============ theme skins (see Services/Skins.cs) ============ -->
+  <Style Selector="TextBlock.sideGlyph">
+    <Setter Property="Foreground" Value="{StaticResource TextTertiary}" />
+  </Style>
+  <Style Selector="Border.sideStats">
+    <Setter Property="Background" Value="{StaticResource ChipBg}" />
+    <Setter Property="BorderBrush" Value="{StaticResource CardBorder}" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+
+  <!-- theme picker cards (Settings) -->
+  <Style Selector="Button.skinCard">
+    <Setter Property="Background" Value="{StaticResource CardBg}" />
+    <Setter Property="BorderBrush" Value="{StaticResource CardBorder}" />
+    <Setter Property="BorderThickness" Value="1.5" />
+    <Setter Property="CornerRadius" Value="18" />
+    <Setter Property="Padding" Value="9" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Stretch" />
+    <Setter Property="MinHeight" Value="0" />
+  </Style>
+  <Style Selector="Button.skinCard:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{StaticResource CardBgHover}" />
+    <Setter Property="BorderBrush" Value="{StaticResource CardBorderHover}" />
+  </Style>
+  <Style Selector="Button.skinCard.selected">
+    <Setter Property="BorderBrush" Value="{StaticResource Accent1}" />
+    <Setter Property="BorderThickness" Value="2.5" />
+    <Setter Property="Padding" Value="8" />
+    <Setter Property="Background" Value="{StaticResource CardBgHover}" />
+  </Style>
+  <Style Selector="Button.skinCard.selected /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="BorderBrush" Value="{StaticResource Accent1}" />
+  </Style>
+  <Style Selector="Button.skinCard TextBlock.skinName">
+    <Setter Property="FontFamily" Value="{StaticResource HeadingFont}" />
+    <Setter Property="FontSize" Value="21" />
+    <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
+  </Style>
+  <Style Selector="Button.skinCard TextBlock.skinTag">
+    <Setter Property="FontFamily" Value="{StaticResource SerifItalic}" />
+    <Setter Property="FontSize" Value="15.5" />
+    <Setter Property="Foreground" Value="{StaticResource TextSecondary}" />
+  </Style>
+
+  <!-- 01 Vanity Desk: porcelain raised keycaps -->
+  <Style Selector="Window.skin-vanity Border.kbd">
+    <Setter Property="CornerRadius" Value="11" />
+    <Setter Property="BorderThickness" Value="1,1,1,3" />
+  </Style>
+
+  <!-- 02 Ribbon Scrapbook: softer paper cards, label-sticker keycaps -->
+  <Style Selector="Window.skin-scrapbook Border.card:not(.panel)">
+    <Setter Property="CornerRadius" Value="15" />
+  </Style>
+  <Style Selector="Window.skin-scrapbook Border.kbd">
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="BorderThickness" Value="1.5" />
+  </Style>
+
+  <!-- 04 Cherry Ribbon: dark cherry-violet sidebar + wine active chips -->
+  <Style Selector="Window.skin-cherry Border.card:not(.panel)">
+    <Setter Property="CornerRadius" Value="20" />
+  </Style>
+  <Style Selector="Window.skin-cherry Border.sidebarPanel">
+    <Setter Property="Background" Value="#FF43192B" />
+    <Setter Property="BorderBrush" Value="#FF5F2C43" />
+  </Style>
+  <Style Selector="Window.skin-cherry Border.sidebarPanel TextBlock">
+    <Setter Property="Foreground" Value="#FFFFE9EF" />
+  </Style>
+  <Style Selector="Window.skin-cherry Border.sidebarPanel TextBlock.ter">
+    <Setter Property="Foreground" Value="#FFE9BFCB" />
+  </Style>
+  <Style Selector="Window.skin-cherry Border.sidebarPanel TextBlock.sideGlyph">
+    <Setter Property="Foreground" Value="#FFE9BFCB" />
+  </Style>
+  <Style Selector="Window.skin-cherry Border.sidebarPanel Border.sideStats">
+    <Setter Property="Background" Value="#1AFFFFFF" />
+    <Setter Property="BorderBrush" Value="#33FFE9EF" />
+  </Style>
+  <Style Selector="Window.skin-cherry Border.sidebarPanel Button.navItem">
+    <Setter Property="Foreground" Value="#FFF1C7D1" />
+  </Style>
+  <Style Selector="Window.skin-cherry Border.sidebarPanel Button.navItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="#22FFFFFF" />
+    <Setter Property="Foreground" Value="#FFFFF3F6" />
+  </Style>
+  <Style Selector="Window.skin-cherry Border.sidebarPanel Button.navItem.active /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="#29FFB7C9" />
+  </Style>
+  <Style Selector="Window.skin-cherry Border.sidebarPanel Button.navItem.active">
+    <Setter Property="Foreground" Value="#FFFFF3F6" />
+  </Style>
+  <Style Selector="Window.skin-cherry Border.sidebarPanel Button.navItem > StackPanel > TextBlock.glyph">
+    <Setter Property="Foreground" Value="#FFD79AAC" />
+  </Style>
+  <Style Selector="Window.skin-cherry Border.sidebarPanel Button.navItem.active > StackPanel > TextBlock.glyph">
+    <Setter Property="Foreground" Value="#FFFFB7C9" />
+  </Style>
+  <Style Selector="Window.skin-cherry Button.chip.active">
+    <Setter Property="Foreground" Value="#FFFFF3F5" />
+  </Style>
+  <Style Selector="Window.skin-cherry Button.chip.active /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="#FFA33359" />
+  </Style>
+
+  <!-- 05 Pillowfort: puffy radii and pill keycaps -->
+  <Style Selector="Window.skin-pillowfort Border.card:not(.panel)">
+    <Setter Property="CornerRadius" Value="24" />
+  </Style>
+  <Style Selector="Window.skin-pillowfort Border.kbd">
+    <Setter Property="CornerRadius" Value="999" />
+    <Setter Property="Padding" Value="9,3" />
+  </Style>
+  <Style Selector="Window.skin-pillowfort Button.primary">
+    <Setter Property="CornerRadius" Value="999" />
+  </Style>
+
+  <!-- 06 Strawberry Milk Café: chunky radii, strawberry active chips -->
+  <Style Selector="Window.skin-cafe Border.card:not(.panel)">
+    <Setter Property="CornerRadius" Value="24" />
+  </Style>
+  <Style Selector="Window.skin-cafe Border.kbd">
+    <Setter Property="CornerRadius" Value="11" />
+    <Setter Property="BorderThickness" Value="1,1,1,3" />
+  </Style>
+  <Style Selector="Window.skin-cafe Button.primary">
+    <Setter Property="CornerRadius" Value="999" />
+  </Style>
+  <Style Selector="Window.skin-cafe Button.chip.active">
+    <Setter Property="Foreground" Value="#FFFFF9F5" />
+  </Style>
+  <Style Selector="Window.skin-cafe Button.chip.active /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="#FFC8406A" />
+  </Style>
+
+  <!-- 07 Wildflower Press: fine herbarium cards, honey keycaps, moss active nav -->
+  <Style Selector="Window.skin-wildflower Border.card:not(.panel)">
+    <Setter Property="CornerRadius" Value="16" />
+  </Style>
+  <Style Selector="Window.skin-wildflower Border.kbd">
+    <Setter Property="CornerRadius" Value="10" />
+  </Style>
+  <Style Selector="Window.skin-wildflower Button.primary">
+    <Setter Property="CornerRadius" Value="999" />
+  </Style>
+  <Style Selector="Window.skin-wildflower Button.navItem.active /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="#FF56704F" />
+  </Style>
+  <Style Selector="Window.skin-wildflower Button.navItem.active">
+    <Setter Property="Foreground" Value="#FFFFFDF6" />
+  </Style>
+  <Style Selector="Window.skin-wildflower Button.navItem.active > StackPanel > TextBlock.glyph">
+    <Setter Property="Foreground" Value="#FFFFFDF6" />
+  </Style>
+
+  <!-- 08 Bubblegum Chrome: glossy cards, embossed holo keycaps, pill primary -->
+  <Style Selector="Window.skin-bubblegum Border.card:not(.panel)">
+    <Setter Property="CornerRadius" Value="22" />
+    <Setter Property="BorderThickness" Value="2" />
+  </Style>
+  <Style Selector="Window.skin-bubblegum Border.kbd">
+    <Setter Property="CornerRadius" Value="13" />
+    <Setter Property="BorderThickness" Value="2" />
+    <Setter Property="BorderBrush" Value="#FFFFFF" />
+    <Setter Property="BoxShadow" Value="0 3 0 0 #CBB8F0" />
+  </Style>
+  <Style Selector="Window.skin-bubblegum Button.primary">
+    <Setter Property="CornerRadius" Value="999" />
+    <Setter Property="BorderThickness" Value="2" />
+    <Setter Property="BorderBrush" Value="#FFFFFF" />
   </Style>
 
 </Styles>

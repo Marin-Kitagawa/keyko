@@ -1,7 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Linq;
+using System.Net.Http;
 using System.Runtime.InteropServices;
+using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Keyko.Interop;
@@ -11,50 +15,67 @@ namespace Keyko.Services;
 
 public static class ActionRunner
 {
+    private static readonly HttpClient Http = CreateHttp();
+
+    private static HttpClient CreateHttp()
+    {
+        var c = new HttpClient { Timeout = TimeSpan.FromSeconds(12) };
+        c.DefaultRequestHeaders.UserAgent.ParseAdd("Keyko/1.5");
+        return c;
+    }
+
+    /// <summary>Expands {placeholders} for the action types where braces are data, not key syntax.</summary>
+    private static string Expand(string? text) =>
+        TemplateExpander.Expand(text, AppServices.Config?.Settings);
+
     public static async Task<(bool Ok, string? Error)> RunAsync(ShortcutAction a, Window clipboardHost)
     {
         try
         {
+            var expand = a.Type is not (ActionType.KeySequence or ActionType.System);
+
             switch (a.Type)
             {
                 case ActionType.Application:
-                    Process.Start(new ProcessStartInfo(a.Target)
+                    Process.Start(new ProcessStartInfo(expand ? Expand(a.Target) : a.Target)
                     {
-                        Arguments = a.Arguments ?? "",
-                        WorkingDirectory = string.IsNullOrWhiteSpace(a.WorkingDirectory) ? "" : a.WorkingDirectory,
+                        Arguments = expand ? Expand(a.Arguments) : a.Arguments ?? "",
+                        WorkingDirectory = string.IsNullOrWhiteSpace(a.WorkingDirectory) ? "" : (expand ? Expand(a.WorkingDirectory) : a.WorkingDirectory!),
                         UseShellExecute = true,
                     });
                     break;
 
                 case ActionType.Folder:
-                    Process.Start(new ProcessStartInfo(a.Target) { UseShellExecute = true });
+                    Process.Start(new ProcessStartInfo(Expand(a.Target)) { UseShellExecute = true });
                     break;
 
                 case ActionType.Url:
-                    Process.Start(new ProcessStartInfo(a.Target) { UseShellExecute = true });
+                    Process.Start(new ProcessStartInfo(Expand(a.Target)) { UseShellExecute = true });
                     break;
 
                 case ActionType.Command:
                     Process.Start(new ProcessStartInfo("cmd.exe")
                     {
-                        Arguments = "/c " + a.Target,
+                        Arguments = "/c " + Expand(a.Target),
                         UseShellExecute = false,
                         CreateNoWindow = true,
                     });
                     break;
 
                 case ActionType.Snippet:
+                {
+                    var snippet = Expand(a.Target);
                     if (clipboardHost.Clipboard is null) return (false, "Clipboard unavailable");
-                    await clipboardHost.Clipboard.SetTextAsync(a.Target);
+                    await clipboardHost.Clipboard.SetTextAsync(snippet);
 
                     // verify the write actually landed (clipboard managers can race it away)
                     var readBack = await clipboardHost.Clipboard.GetTextAsync();
-                    if (!string.Equals(readBack, a.Target, StringComparison.Ordinal))
+                    if (!string.Equals(readBack, snippet, StringComparison.Ordinal))
                     {
                         await Task.Delay(120);
-                        await clipboardHost.Clipboard.SetTextAsync(a.Target);
+                        await clipboardHost.Clipboard.SetTextAsync(snippet);
                         readBack = await clipboardHost.Clipboard.GetTextAsync();
-                        if (!string.Equals(readBack, a.Target, StringComparison.Ordinal))
+                        if (!string.Equals(readBack, snippet, StringComparison.Ordinal))
                             return (false, "Another app is holding the clipboard");
                     }
 
@@ -63,6 +84,7 @@ public static class ActionRunner
                     await Task.Run(() => WaitForModifierRelease());
                     SendPaste();
                     break;
+                }
 
                 case ActionType.KeySequence:
                     await Task.Run(() =>
@@ -76,6 +98,27 @@ public static class ActionRunner
                     await Task.Run(() =>
                         DoSystemAction(Enum.TryParse<SystemActionKind>(a.Target, out var k) ? k : SystemActionKind.VolumeMute));
                     break;
+
+                case ActionType.Webhook:
+                    return await RunWebhookAsync(a);
+
+                case ActionType.Script:
+                    return await RunPowerShellAsync(Expand(a.Target));
+
+                case ActionType.Expansion:
+                {
+                    // manual run (Run now / tray / test) types the replacement at the cursor
+                    var text = Expand(a.Target);
+                    await Task.Run(() =>
+                    {
+                        WaitForModifierRelease();
+                        KeySequenceEngine.SendText(text);
+                    });
+                    break;
+                }
+
+                default:
+                    return (false, "Unsupported action type: " + a.Type);
             }
             return (true, null);
         }
@@ -83,6 +126,98 @@ public static class ActionRunner
         {
             return (false, ex.Message);
         }
+    }
+
+    private static async Task<(bool Ok, string? Error)> RunWebhookAsync(ShortcutAction a)
+    {
+        var url = Expand(a.Target).Trim();
+        if (string.IsNullOrWhiteSpace(url)) return (false, "Webhook URL is empty");
+        if (!Uri.TryCreate(url, UriKind.Absolute, out var uri) ||
+            (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps))
+            return (false, "Webhook URL must start with http:// or https://");
+
+        var methodName = string.IsNullOrWhiteSpace(a.HttpMethod) ? "POST" : a.HttpMethod!.Trim().ToUpperInvariant();
+        var method = methodName switch
+        {
+            "GET" => HttpMethod.Get,
+            "POST" => HttpMethod.Post,
+            "PUT" => HttpMethod.Put,
+            "PATCH" => HttpMethod.Patch,
+            "DELETE" => HttpMethod.Delete,
+            "HEAD" => HttpMethod.Head,
+            _ => null,
+        };
+        if (method is null) return (false, "Unsupported HTTP method: " + methodName);
+
+        using var req = new HttpRequestMessage(method, uri);
+        var body = Expand(a.Body ?? "");
+        if (body.Length > 0 && method != HttpMethod.Get && method != HttpMethod.Head)
+        {
+            var trimmed = body.TrimStart();
+            var isJson = trimmed.StartsWith('{') || trimmed.StartsWith('[');
+            req.Content = new StringContent(body, System.Text.Encoding.UTF8, isJson ? "application/json" : "text/plain");
+        }
+
+        using var resp = await Http.SendAsync(req);
+        if (!resp.IsSuccessStatusCode)
+            return (false, $"Webhook returned {(int)resp.StatusCode} {resp.ReasonPhrase}");
+        return (true, null);
+    }
+
+    /// <summary>Runs a script hidden through Windows PowerShell, surfacing stderr and timeout as errors.</summary>
+    private static async Task<(bool Ok, string? Error)> RunPowerShellAsync(string script)
+    {
+        if (string.IsNullOrWhiteSpace(script)) return (false, "Script is empty");
+
+        var psi = new ProcessStartInfo("powershell.exe")
+        {
+            Arguments = "-NoProfile -NonInteractive -ExecutionPolicy Bypass -WindowStyle Hidden -Command -",
+            RedirectStandardInput = true,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true,
+            UseShellExecute = false,
+            CreateNoWindow = true,
+        };
+
+        using var p = new Process { StartInfo = psi };
+        try
+        {
+            if (!p.Start()) return (false, "Could not start PowerShell");
+        }
+        catch (Exception ex)
+        {
+            return (false, "Could not start PowerShell: " + ex.Message);
+        }
+
+        try
+        {
+            await p.StandardInput.WriteAsync(script);
+            p.StandardInput.Close();
+        }
+        catch { /* process may exit before reading stdin */ }
+
+        var stdoutTask = p.StandardOutput.ReadToEndAsync();
+        var stderrTask = p.StandardError.ReadToEndAsync();
+
+        using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+        try
+        {
+            await p.WaitForExitAsync(cts.Token);
+        }
+        catch (OperationCanceledException)
+        {
+            try { p.Kill(entireProcessTree: true); } catch { }
+            return (false, "Script timed out after 30 s");
+        }
+
+        var stderr = (await stderrTask).Trim();
+        _ = await stdoutTask;
+        if (p.ExitCode != 0)
+        {
+            var firstLine = stderr.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).FirstOrDefault();
+            return (false, firstLine ?? $"Script exited with code {p.ExitCode}");
+        }
+        return (true, null);
     }
 
     /// <summary>
@@ -252,7 +387,68 @@ public static class ActionRunner
             case SystemActionKind.OcrRegion: Overlays.ShowOcrRegion(); break;
             case SystemActionKind.CaseCycle: CycleSelectionCase(); break;
             case SystemActionKind.PauseKeyko: KeykoState.TogglePause(); break;
+
+            // extra tools
+            case SystemActionKind.ScreenshotFull: SendWinCombo(0x2C); break;   // Win+PrtScn (saves to Pictures\Screenshots)
+            case SystemActionKind.InsertDate: KeySequenceEngine.SendText(DateTime.Now.ToString("yyyy-MM-dd")); break;
+            case SystemActionKind.InsertTime: KeySequenceEngine.SendText(DateTime.Now.ToString("HH:mm")); break;
+            case SystemActionKind.CloseWindow:
+            {
+                var hwnd = Native.GetForegroundWindow();
+                if (hwnd != IntPtr.Zero && hwnd != AppServices.MainWindow?.TryGetPlatformHandle()?.Handle)
+                    PostMessageW(hwnd, 0x0010 /*WM_CLOSE*/, IntPtr.Zero, IntPtr.Zero);
+                break;
+            }
+            case SystemActionKind.SwitchApps: SendAltTab(); break;
+
+            // extra shell places & terminals
+            case SystemActionKind.OpenTerminal: OpenTerminal(); break;
+            case SystemActionKind.EmptyRecycleBin: SHEmptyRecycleBinW(IntPtr.Zero, null, 0x1 | 0x2 | 0x4); break;
+            case SystemActionKind.OpenStartupApps: OpenShell("shell:startup"); break;
+            case SystemActionKind.OpenRecent: OpenShell("shell:recent"); break;
+            case SystemActionKind.OpenTempFolder: OpenShell(System.IO.Path.GetTempPath()); break;
+            case SystemActionKind.OpenControlPanel: OpenShell("control.exe"); break;
+
+            // extra settings pages
+            case SystemActionKind.OpenSoundSettings: OpenShell("ms-settings:sound"); break;
+            case SystemActionKind.OpenBluetoothSettings: OpenShell("ms-settings:bluetooth"); break;
+            case SystemActionKind.OpenDisplaySettings: OpenShell("ms-settings:display"); break;
+            case SystemActionKind.OpenNetworkSettings: OpenShell("ms-settings:network"); break;
+            case SystemActionKind.OpenWindowsUpdate: OpenShell("ms-settings:windowsupdate"); break;
+            case SystemActionKind.OpenTaskbarSettings: OpenShell("ms-settings:taskbar"); break;
+            case SystemActionKind.OpenDefaultApps: OpenShell("ms-settings:defaultapps"); break;
         }
+    }
+
+    [DllImport("user32.dll", SetLastError = true)]
+    private static extern bool PostMessageW(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam);
+
+    [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
+    private static extern uint SHEmptyRecycleBinW(IntPtr hwnd, string? rootPath, uint flags);
+
+    private static void SendAltTab()
+    {
+        WaitForModifierRelease();
+        var inputs = new Native.INPUT[4];
+        inputs[0].type = Native.INPUT_KEYBOARD; inputs[0].U.ki.wVk = Native.VK_MENU;
+        inputs[1].type = Native.INPUT_KEYBOARD; inputs[1].U.ki.wVk = 0x09; // Tab
+        inputs[2].type = Native.INPUT_KEYBOARD; inputs[2].U.ki.wVk = 0x09; inputs[2].U.ki.dwFlags = Native.KEYEVENTF_KEYUP;
+        inputs[3].type = Native.INPUT_KEYBOARD; inputs[3].U.ki.wVk = Native.VK_MENU; inputs[3].U.ki.dwFlags = Native.KEYEVENTF_KEYUP;
+        Native.SendInput((uint)inputs.Length, inputs, Marshal.SizeOf<Native.INPUT>());
+    }
+
+    private static void OpenTerminal()
+    {
+        // Windows Terminal if installed, otherwise a classic PowerShell window
+        var wt = System.IO.Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            @"Microsoft\WindowsApps\wt.exe");
+        if (System.IO.File.Exists(wt))
+        {
+            Process.Start(new ProcessStartInfo(wt) { UseShellExecute = true });
+            return;
+        }
+        Process.Start(new ProcessStartInfo("powershell.exe") { UseShellExecute = true });
     }
 
     private static void SnapFocused(bool left)

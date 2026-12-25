@@ -43,7 +43,20 @@ public sealed partial class ConfigService
         {
             if (File.Exists(FilePath))
             {
-                Settings = JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(FilePath), JsonOpts) ?? new AppSettings();
+                var json = File.ReadAllText(FilePath);
+                Settings = JsonSerializer.Deserialize<AppSettings>(json, JsonOpts) ?? new AppSettings();
+                // Configs written before 1.5 have no "Skin": adopt Vanity Desk with its signature accent + tint.
+                if (!json.Contains("\"Skin\"", StringComparison.Ordinal))
+                {
+                    var skin = Skins.Find(Settings.Skin);
+                    if (skin is not null)
+                    {
+                        Settings.Accent1 = skin.Accent1;
+                        Settings.Accent2 = skin.Accent2;
+                        Settings.GlassTintOpacity = skin.DefaultTint;
+                        Save();
+                    }
+                }
                 return;
             }
         }
@@ -53,6 +66,13 @@ public sealed partial class ConfigService
         }
 
         Settings = SeedDefaults();
+        Save();
+    }
+
+    /// <summary>Swaps the whole settings object (backup restore / reload) and persists it.</summary>
+    public void ReplaceSettings(AppSettings settings)
+    {
+        Settings = settings;
         Save();
     }
 
@@ -71,9 +91,17 @@ public sealed partial class ConfigService
         }
     }
 
-    private static AppSettings SeedDefaults() => new()
+    private static AppSettings SeedDefaults()
     {
-        Shortcuts =
+        var settings = new AppSettings();
+        var skin = Skins.Find(settings.Skin);
+        if (skin is not null)
+        {
+            settings.Accent1 = skin.Accent1;
+            settings.Accent2 = skin.Accent2;
+            settings.GlassTintOpacity = skin.DefaultTint;
+        }
+        settings.Shortcuts = new()
         {
             new ShortcutAction
             {
@@ -120,8 +148,26 @@ public sealed partial class ConfigService
                 Target = SystemActionKind.VolumeMute.ToString(),
                 Hotkey = "Ctrl+Alt+M",
             },
-        }
-    };
+            new ShortcutAction
+            {
+                Name = "Date stamp",
+                Description = "Pastes today's date — placeholders like {date} work in every text action",
+                Category = "Text",
+                Type = ActionType.Snippet,
+                Target = "{date} — ",
+            },
+            new ShortcutAction
+            {
+                Name = "Sign-off expansion",
+                Description = "Type ;sig anywhere to expand your sign-off",
+                Category = "Text",
+                Type = ActionType.Expansion,
+                Abbreviation = ";sig",
+                Target = "Best,\n{user}",
+            },
+        };
+        return settings;
+    }
 }
 
 public partial class ConfigService

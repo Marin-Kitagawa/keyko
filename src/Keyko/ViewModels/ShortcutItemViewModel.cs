@@ -31,6 +31,12 @@ public partial class ShortcutItemViewModel : ObservableObject
 
     public bool HasHotkey => Model.Gesture is not null;
 
+    public bool IsFavorite => Model.Favorite;
+
+    public string FavoriteGlyph => Model.Favorite ? "\uE735" : "\uE734";
+
+    public IBrush FavoriteBrush => Model.Favorite ? UiTheme.Brush("Accent1") : UiTheme.Brush("TextTertiary");
+
     public string Category => Model.Category;
 
     /// <summary>Segoe Fluent glyph for the action type — the single consistent icon voice.</summary>
@@ -90,6 +96,10 @@ public partial class ShortcutItemViewModel : ObservableObject
         OnPropertyChanged(nameof(LastUsedText));
         OnPropertyChanged(nameof(CategoryBrush));
         OnPropertyChanged(nameof(CategoryFgBrush));
+        OnPropertyChanged(nameof(IsFavorite));
+        OnPropertyChanged(nameof(FavoriteGlyph));
+        OnPropertyChanged(nameof(FavoriteBrush));
+        OnPropertyChanged(nameof(LastUsedText));
     }
 
     private void RebuildVisuals()

@@ -22,7 +22,7 @@ public partial class ShortcutEditorViewModel : ViewModelBase
         _description = model.Description ?? "";
         _category = model.Category;
         _targetText = model.Type is ActionType.System or ActionType.KeySequence or ActionType.Script
-            or ActionType.Expansion ? "" : model.Target;
+            ? "" : model.Target;
         _arguments = model.Arguments ?? "";
         _workingDirectory = model.WorkingDirectory ?? "";
         _snippetText = model.Type == ActionType.Snippet ? model.Target : "";
@@ -42,6 +42,7 @@ public partial class ShortcutEditorViewModel : ViewModelBase
         _hotkeyDisplay = model.Gesture?.Display ?? "";
         _enabled = model.Enabled;
         _showToast = model.ShowToast;
+        _allowRepeat = model.AllowRepeat;
 
         SetTypeFlags(model.Type);
     }
@@ -87,7 +88,16 @@ public partial class ShortcutEditorViewModel : ViewModelBase
         IsTypeSystem = t == ActionType.System;
         OnPropertyChanged(nameof(TargetLabel));
         OnPropertyChanged(nameof(SystemActionHint));
+        OnPropertyChanged(nameof(TriggerTitle));
+        OnPropertyChanged(nameof(TriggerHint));
     }
+
+    public string TriggerTitle => IsTypeExpansion ? "Optional hotkey" : "Trigger";
+
+    /// <summary>Explains that text expansions fire from the abbreviation, not from a hotkey.</summary>
+    public string TriggerHint => IsTypeExpansion
+        ? "Not required — typing the abbreviation is the trigger. Leave this empty and save; record a combo here only if you also want a manual hotkey for Run now. Press Esc while recording to clear."
+        : "Press Esc while recording to clear. Combos with Win, Alt, Ctrl, Shift all work — but combos the shell already owns (Win+T = taskbar, Win+G = Game Bar…) never reach Keyko, so pick something else for those.";
 
     public void SetType(ActionType t) => SetTypeFlags(t);
 
@@ -135,6 +145,11 @@ public partial class ShortcutEditorViewModel : ViewModelBase
 
     [ObservableProperty] private bool _enabled;
     [ObservableProperty] private bool _showToast;
+    [ObservableProperty] private bool _allowRepeat;
+
+    /// <summary>Hint shown under targets that support {placeholder} expansion.</summary>
+    public string TemplateHint =>
+        "Placeholders work here: {clipboard}, {date}, {date:yyyy-MM-dd}, {time}, {env:NAME}, {app}, {title}, {profile}, {url:clipboard}.";
     [ObservableProperty] private string _hotkeyWarning = "";
 
     // scheduling
@@ -241,6 +256,7 @@ public partial class ShortcutEditorViewModel : ViewModelBase
         target.Hotkey = CurrentGesture?.ToString();
         target.Enabled = Enabled;
         target.ShowToast = ShowToast;
+        target.AllowRepeat = AllowRepeat;
         target.HttpMethod = SelectedType == ActionType.Webhook ? HttpMethod : "POST";
         target.Body = SelectedType == ActionType.Webhook && !string.IsNullOrWhiteSpace(WebhookBody)
             ? WebhookBody : null;

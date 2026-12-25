@@ -4,8 +4,9 @@
 
 Keyko is a Windows hotkey launcher: press a combo anywhere, make something happen.
 It lives in the tray, arms global hotkeys, and executes actions — apps, folders,
-URLs, shell commands, text snippets, key sequences, webhooks, scripts, and 38
-built-in system actions.
+URLs, shell commands, text snippets, key sequences, webhooks, scripts, text
+expansions, and 71 built-in system actions — with `{placeholder}` templates,
+favorites, schedules, profiles and a calculator/URL/web launcher overlay.
 
 ## Users
 

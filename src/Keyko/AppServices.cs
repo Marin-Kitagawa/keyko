@@ -17,7 +17,7 @@ public static class AppServices
         Config.Load();
         Config.Migrate();
         UiTheme.Init(Avalonia.Application.Current!);
-        UiTheme.Apply(Avalonia.Application.Current!, Config.Settings.Theme, Config.Settings.Accent1, Config.Settings.Accent2);
+        UiTheme.Apply(Avalonia.Application.Current!, Config.Settings);
         Hotkeys = new HotkeyService();
     }
 }

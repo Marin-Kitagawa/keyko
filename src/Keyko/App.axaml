@@ -42,6 +42,10 @@
 
     <SolidColorBrush x:Key="Accent1" Color="#F472B6" />
     <SolidColorBrush x:Key="Accent2" Color="#A78BFA" />
+    <!-- Foreground used on accent-gradient controls (primary buttons); dark on light pastel accents. -->
+    <SolidColorBrush x:Key="AccentForeground" Color="#FFFFFF" />
+    <!-- Accent colour used inside the sidebar (kept light on dark sidebar skins). -->
+    <SolidColorBrush x:Key="SidebarAccent" Color="#A78BFA" />
 
     <LinearGradientBrush x:Key="AccentGradient" StartPoint="0%,0%" EndPoint="100%,100%">
       <GradientStop Color="#F472B6" Offset="0" />
@@ -60,9 +64,10 @@
     </LinearGradientBrush>
 
 
-    <FontFamily x:Key="HeadingFont">avares://Keyko/Assets/Fonts/PlayfairDisplay.ttf#Playfair Display</FontFamily>
-    <FontFamily x:Key="SerifItalic">avares://Keyko/Assets/Fonts/PlayfairDisplay-Italic.ttf#Playfair Display</FontFamily>
-    <FontFamily x:Key="KeycapFont">avares://Keyko/Assets/Fonts/FiraCode.ttf#Fira Code</FontFamily>
+    <FontFamily x:Key="HeadingFont">avares://Keyko/Assets/Fonts/Parisienne-Regular.ttf#Parisienne</FontFamily>
+    <FontFamily x:Key="SerifItalic">avares://Keyko/Assets/Fonts/Ruthie-Regular.ttf#Ruthie</FontFamily>
+    <FontFamily x:Key="KeycapFont">avares://Keyko/Assets/Fonts/Tangerine-Regular.ttf#Tangerine</FontFamily>
+    <FontFamily x:Key="BodyFont">Pristina, fonts:Inter#Inter, Segoe UI</FontFamily>
 
     <Color x:Key="SystemAccentColor">#F472B6</Color>
     <Color x:Key="SystemAccentColorDark1">#D0619B</Color>

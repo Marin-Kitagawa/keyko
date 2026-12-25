@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keyko at a glance · Keyko diagrams</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper: #FBF6F0; --color-ink: #3C2A35; --color-muted: #6E5364; --color-soft: #7A5F70; --color-accent: #A63C6E;
+      --font-sans: 'Geist', system-ui, sans-serif; --font-serif: 'Instrument Serif', Georgia, serif; --font-mono: 'Geist Mono', ui-monospace, monospace;
+    }
+    body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1320px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
+    h1 { font-family: var(--font-serif); font-size: clamp(1.6rem, 2.2vw + 0.8rem, 2.25rem); font-weight: 400; letter-spacing: -0.01em; line-height: 1.15; color: var(--color-ink); margin-bottom: 0.5rem; }
+    .intro { font-size: 0.95rem; line-height: 1.55; color: var(--color-muted); max-width: 72ch; margin-bottom: 1.4rem; }
+    svg { width: 100%; min-width: 1280px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Architecture · Diagram Design</p>
+    <h1>Keyko at a glance</h1>
+    <p class="intro">One desktop process, four layers. The Avalonia shell never touches Win32 directly; core services own hotkeys, actions and scheduling, and everything durable lands in one JSON file.</p>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-title architecture-desc">
+        <title id="architecture-title">Keyko at a glance</title>
+        <desc id="architecture-desc">Architecture diagram: the Avalonia shell and view models call core services, which use Win32 through interop, persist to config.json and launch external apps, browsers and scripts.</desc>
+        <defs>
+  <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(60,42,53,0.10)"/></pattern>
+  <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#6E5364"/></marker>
+  <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#A63C6E"/></marker>
+  <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#3F6FA8"/></marker>
+  <marker id="arrow-open" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polyline points="0 0, 8 3.5, 0 7" fill="none" stroke="#6E5364" stroke-width="1.2"/></marker>
+</defs>
+        <rect width="100%" height="100%" fill="#FBF6F0"/>
+        <rect width="100%" height="100%" fill="url(#dots)" opacity="0.45"/>
+<!-- connectors -->
+<line x1="174" y1="220" x2="174" y2="328" stroke="#6E5364" stroke-width="1.3" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<line x1="292" y1="382" x2="404" y2="382" stroke="#6E5364" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M560,244 L560.0,160.0 Q560,152 568.0,152.0 L832,152" fill="none" stroke="#6E5364" stroke-width="1.3" marker-end="url(#arrow)"/>
+<line x1="688" y1="392" x2="832" y2="392" stroke="#6E5364" stroke-width="1.3" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<path d="M520,468 L520.0,556.0 Q520,564 528.0,564.0 L832,564" fill="none" stroke="#3F6FA8" stroke-width="1.4" marker-end="url(#arrow-link)"/>
+<rect x="133.3" y="266.5" width="81.4" height="15" rx="2" fill="#FBF6F0"/><text x="174" y="277.1" fill="#6E5364" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">data binding</text>
+<rect x="321.6" y="355.5" width="40.9" height="15" rx="2" fill="#FBF6F0"/><text x="342" y="366.1" fill="#6E5364" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">calls</text>
+<rect x="448.9" y="184.5" width="58.2" height="15" rx="2" fill="#FBF6F0"/><text x="478" y="195.1" fill="#6E5364" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">P/Invoke</text>
+<rect x="720.2" y="365.5" width="75.6" height="15" rx="2" fill="#FBF6F0"/><text x="758" y="376.1" fill="#6E5364" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">load / save</text>
+<rect x="581.1" y="540.5" width="173.8" height="15" rx="2" fill="#FBF6F0"/><text x="668" y="551.1" fill="#3F6FA8" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">launch · type · send · fetch</text>
+<rect x="56" y="112" width="236" height="108" rx="8" fill="#FFFFFF" stroke="#3C2A35" stroke-width="1.1"/>
+<rect x="68" y="122" width="51.2" height="14" rx="2" fill="rgba(60,42,53,0.05)"/><text x="74.0" y="132" fill="#7A5F70" font-size="7" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">DESKTOP</text>
+<text x="174.0" y="170.8" fill="#3C2A35" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Avalonia shell</text>
+<text x="174.0" y="184.8" fill="#7A5F70" font-size="9.3" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">MainWindow · editor · launcher · toasts</text>
+<rect x="56" y="328" width="236" height="108" rx="8" fill="#FFFFFF" stroke="#3C2A35" stroke-width="1.1"/>
+<rect x="68" y="338" width="34.4" height="14" rx="2" fill="rgba(60,42,53,0.05)"/><text x="74.0" y="348" fill="#7A5F70" font-size="7" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">MVVM</text>
+<text x="174.0" y="386.8" fill="#3C2A35" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">ViewModels &amp; commands</text>
+<text x="174.0" y="400.8" fill="#7A5F70" font-size="9.3" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Main · Settings · Insights · About</text>
+<rect x="404" y="244" width="284" height="224" rx="8" fill="rgba(166,60,110,0.08)" stroke="#A63C6E" stroke-width="1.1"/>
+<rect x="416" y="254" width="56.8" height="14" rx="2" fill="rgba(166,60,110,0.12)"/><text x="422.0" y="264" fill="#A63C6E" font-size="7" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">SERVICES</text>
+<text x="546.0" y="340.5" fill="#3C2A35" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Core services</text>
+<text x="546.0" y="354.5" fill="#7A5F70" font-size="9.3" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">HotkeyService · ActionRunner</text>
+<text x="546.0" y="368.0" fill="#7A5F70" font-size="9.3" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">ExpansionService · SchedulerService</text>
+<text x="546.0" y="381.5" fill="#7A5F70" font-size="9.3" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">ForegroundMonitor · ClipboardRing</text>
+<text x="546.0" y="395.0" fill="#7A5F70" font-size="9.3" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">CliService · ToastService</text>
+<rect x="832" y="96" width="272" height="112" rx="8" fill="#FFFFFF" stroke="#3C2A35" stroke-width="1.1"/>
+<rect x="844" y="106" width="51.2" height="14" rx="2" fill="rgba(60,42,53,0.05)"/><text x="850.0" y="116" fill="#7A5F70" font-size="7" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">INTEROP</text>
+<text x="968.0" y="150.0" fill="#3C2A35" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Win32 &amp; desktop</text>
+<text x="968.0" y="164.0" fill="#7A5F70" font-size="9.3" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">RegisterHotKey · SendInput</text>
+<text x="968.0" y="177.5" fill="#7A5F70" font-size="9.3" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">keyboard hook · tray · shell URIs</text>
+<rect x="832" y="328" width="272" height="112" rx="8" fill="#FFFFFF" stroke="#3C2A35" stroke-width="1.1"/>
+<rect x="844" y="338" width="34.4" height="14" rx="2" fill="rgba(60,42,53,0.05)"/><text x="850.0" y="348" fill="#7A5F70" font-size="7" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">DATA</text>
+<text x="968.0" y="382.0" fill="#3C2A35" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">config.json</text>
+<text x="968.0" y="396.0" fill="#7A5F70" font-size="9.3" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">profiles · shortcuts · usage</text>
+<text x="968.0" y="409.5" fill="#7A5F70" font-size="9.3" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">atomic save under %APPDATA%</text>
+<rect x="832" y="512" width="272" height="104" rx="8" fill="#FFFFFF" stroke="#3C2A35" stroke-width="1.1"/>
+<rect x="844" y="522" width="56.8" height="14" rx="2" fill="rgba(60,42,53,0.05)"/><text x="850.0" y="532" fill="#7A5F70" font-size="7" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">EXTERNAL</text>
+<text x="968.0" y="562.0" fill="#3C2A35" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Apps, browser &amp; scripts</text>
+<text x="968.0" y="576.0" fill="#7A5F70" font-size="9.3" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">programs · PowerShell scripts</text>
+<text x="968.0" y="589.5" fill="#7A5F70" font-size="9.3" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">HTTP webhooks · websites</text>
+<text x="56" y="652" fill="#6E5364" font-size="14" font-style="italic" font-family="'Instrument Serif', Georgia, serif" text-anchor="start">One process, several threads: UI, hotkey pump, keyboard hook, CLI pipe, scheduler and clipboard poller.</text>
+<text x="56" y="672" fill="#6E5364" font-size="14" font-style="italic" font-family="'Instrument Serif', Georgia, serif" text-anchor="start">Win32 details stay behind Interop; every shortcut action flows through ActionRunner.</text>
+<text x="56" y="706" fill="#7A5F70" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">Keyko 1.5 · architecture</text><text x="1224" y="706" fill="#7A5F70" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em" text-anchor="end">diagram-design · keyko skin</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

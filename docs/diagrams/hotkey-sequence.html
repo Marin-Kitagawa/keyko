@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A hotkey across four threads · Keyko diagrams</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper: #FBF6F0; --color-ink: #3C2A35; --color-muted: #6E5364; --color-soft: #7A5F70; --color-accent: #A63C6E;
+      --font-sans: 'Geist', system-ui, sans-serif; --font-serif: 'Instrument Serif', Georgia, serif; --font-mono: 'Geist Mono', ui-monospace, monospace;
+    }
+    body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1320px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
+    h1 { font-family: var(--font-serif); font-size: clamp(1.6rem, 2.2vw + 0.8rem, 2.25rem); font-weight: 400; letter-spacing: -0.01em; line-height: 1.15; color: var(--color-ink); margin-bottom: 0.5rem; }
+    .intro { font-size: 0.95rem; line-height: 1.55; color: var(--color-muted); max-width: 72ch; margin-bottom: 1.4rem; }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Sequence · Diagram Design</p>
+    <h1>A hotkey across four threads</h1>
+    <p class="intro">Registration, the message pump and the cleanup all live on the hotkey thread; everything the user sees or hears happens on the UI thread.</p>
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="hotkey-sequence-title hotkey-sequence-desc">
+        <title id="hotkey-sequence-title">A hotkey across four threads</title>
+        <desc id="hotkey-sequence-desc">Sequence diagram: a keypress travels from the user to Win32, the hotkey pump thread checks pause and scope, posts the action to the UI thread, which calls the OS and shows a toast.</desc>
+        <defs>
+  <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(60,42,53,0.10)"/></pattern>
+  <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#6E5364"/></marker>
+  <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#A63C6E"/></marker>
+  <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#3F6FA8"/></marker>
+  <marker id="arrow-open" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polyline points="0 0, 8 3.5, 0 7" fill="none" stroke="#6E5364" stroke-width="1.2"/></marker>
+</defs>
+        <rect width="100%" height="100%" fill="#FBF6F0"/>
+        <rect width="100%" height="100%" fill="url(#dots)" opacity="0.45"/>
+<!-- lifelines -->
+<rect x="56.0" y="32" width="112" height="44" rx="6" fill="#FFFFFF" stroke="#3C2A35" stroke-width="1.1"/>
+<text x="112" y="58" fill="#3C2A35" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">You</text>
+<line x1="112" y1="84" x2="112" y2="520" stroke="rgba(60,42,53,0.24)" stroke-width="1" stroke-dasharray="3,3"/>
+<rect x="260.0" y="32" width="152" height="44" rx="6" fill="#FFFFFF" stroke="#3C2A35" stroke-width="1.1"/>
+<text x="336" y="58" fill="#3C2A35" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Win32 &amp; shell</text>
+<line x1="336" y1="84" x2="336" y2="520" stroke="rgba(60,42,53,0.24)" stroke-width="1" stroke-dasharray="3,3"/>
+<rect x="470.0" y="32" width="196" height="44" rx="6" fill="#FFFFFF" stroke="#3C2A35" stroke-width="1.1"/>
+<text x="568" y="58" fill="#3C2A35" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Hotkey pump thread</text>
+<line x1="568" y1="84" x2="568" y2="520" stroke="rgba(60,42,53,0.24)" stroke-width="1" stroke-dasharray="3,3"/>
+<rect x="696.0" y="32" width="224" height="44" rx="6" fill="#FFFFFF" stroke="#3C2A35" stroke-width="1.1"/>
+<text x="808" y="58" fill="#3C2A35" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">UI thread · ActionRunner</text>
+<line x1="808" y1="84" x2="808" y2="520" stroke="rgba(60,42,53,0.24)" stroke-width="1" stroke-dasharray="3,3"/>
+<rect x="332" y="104" width="8" height="52" fill="rgba(60,42,53,0.06)" stroke="#6E5364" stroke-width="0.8"/>
+<rect x="564" y="140" width="8" height="64" fill="rgba(60,42,53,0.06)" stroke="#6E5364" stroke-width="0.8"/>
+<rect x="804" y="204" width="8" height="188" fill="rgba(60,42,53,0.06)" stroke="#6E5364" stroke-width="0.8"/>
+<line x1="116" y1="124" x2="330" y2="124" stroke="#6E5364" stroke-width="1.3" marker-end="url(#arrow)"/>
+<line x1="340" y1="144" x2="562" y2="144" stroke="#6E5364" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M 574 170 H 610 V 190 H 574" fill="none" stroke="#6E5364" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="572" y1="212" x2="802" y2="212" stroke="#6E5364" stroke-width="1.3" stroke-dasharray="5,4" marker-end="url(#arrow-open)"/>
+<path d="M 814 248 H 842 V 268 H 814" fill="none" stroke="#6E5364" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="804" y1="300" x2="342" y2="300" stroke="#A63C6E" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+<line x1="332" y1="336" x2="118" y2="336" stroke="#6E5364" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<line x1="804" y1="382" x2="118" y2="382" stroke="#6E5364" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<rect x="171.8" y="99.5" width="104.5" height="15" rx="2" fill="#FBF6F0"/><text x="224.0" y="110.1" fill="#6E5364" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">press Ctrl+Alt+E</text>
+<rect x="399.8" y="119.5" width="104.5" height="15" rx="2" fill="#FBF6F0"/><text x="452.0" y="130.1" fill="#6E5364" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">WM_HOTKEY · id 1</text>
+<rect x="610.2" y="166.5" width="127.6" height="15" rx="2" fill="#FBF6F0"/><text x="674" y="177.1" fill="#6E5364" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">check paused + scope</text>
+<rect x="615.5" y="187.5" width="144.9" height="15" rx="2" fill="#FBF6F0"/><text x="688.0" y="198.1" fill="#6E5364" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">Dispatcher.Post(action)</text>
+<rect x="634.9" y="244.5" width="110.3" height="15" rx="2" fill="#FBF6F0"/><text x="690" y="255.1" fill="#6E5364" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">expand + dispatch</text>
+<rect x="493.8" y="275.5" width="156.5" height="15" rx="2" fill="#FBF6F0"/><text x="572.0" y="286.1" fill="#A63C6E" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">launch · SendInput · HTTP</text>
+<rect x="145.8" y="311.5" width="156.5" height="15" rx="2" fill="#FBF6F0"/><text x="224.0" y="322.1" fill="#6E5364" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">window opens · text lands</text>
+<rect x="378.9" y="357.5" width="162.3" height="15" rx="2" fill="#FBF6F0"/><text x="460.0" y="368.1" fill="#6E5364" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">toast + chime + save stats</text>
+<text x="56" y="558" fill="#6E5364" font-size="14" font-style="italic" font-family="'Instrument Serif', Georgia, serif" text-anchor="start">The pump thread never runs an action itself — it checks scope and hands the shortcut id to the UI thread.</text>
+<text x="56" y="586" fill="#7A5F70" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">Keyko 1.5 · hotkey sequence</text><text x="904" y="586" fill="#7A5F70" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em" text-anchor="end">diagram-design · keyko skin</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

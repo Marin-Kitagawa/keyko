@@ -16,8 +16,50 @@
         <StackPanel Spacing="16">
           <TextBlock Text="Appearance" Classes="h2" />
 
-          <StackPanel Spacing="8">
-            <TextBlock Text="Theme" Classes="sec" FontSize="12" />
+          <StackPanel Spacing="10">
+            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+              <TextBlock Text="Theme" Classes="sec" FontSize="12" VerticalAlignment="Center" />
+              <TextBlock Text="— tap a look to re-skin every window live" Classes="ter" FontSize="12.5" VerticalAlignment="Center" />
+            </StackPanel>
+            <ItemsControl ItemsSource="{Binding Skins}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <WrapPanel />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:SkinOptionViewModel">
+                  <Button Classes="skinCard" Classes.selected="{Binding IsSelected}" Width="190" Margin="0,0,10,10"
+                          Command="{Binding $parent[UserControl].((vm:SettingsViewModel)DataContext).SetSkinCommand}"
+                          CommandParameter="{Binding Id}"
+                          ToolTip.Tip="{Binding Tagline}">
+                    <StackPanel Spacing="9">
+                      <Border Height="62" CornerRadius="13" Background="{Binding PreviewBrush}" ClipToBounds="True">
+                        <Grid ColumnDefinitions="24,*" Margin="8,7">
+                          <Border CornerRadius="7" Background="{Binding PreviewPaper}" />
+                          <Border Grid.Column="1" Margin="7,0,0,0" CornerRadius="8" Background="{Binding PreviewPaper}">
+                            <StackPanel Spacing="4" Margin="7,7" VerticalAlignment="Center">
+                              <Border Height="5" Width="46" HorizontalAlignment="Left" CornerRadius="3" Background="{Binding PreviewAccent}" />
+                              <Border Height="4" Width="32" HorizontalAlignment="Left" CornerRadius="2" Background="{Binding PreviewInk}" Opacity="0.45" />
+                            </StackPanel>
+                          </Border>
+                        </Grid>
+                      </Border>
+                      <StackPanel Spacing="1">
+                        <TextBlock Text="{Binding Name}" Classes="skinName" />
+                        <TextBlock Text="{Binding Tagline}" Classes="skinTag" TextTrimming="CharacterEllipsis" />
+                      </StackPanel>
+                    </StackPanel>
+                  </Button>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock Classes="ter" FontSize="12.5" TextWrapping="Wrap"
+                       Text="Seven pastel themes plus Classic. Each theme paints its own opaque pastel backdrop, surfaces, keycaps and accent; the accent swatches below still override its signature gradient. Dark/Light, follow-system and glass tint apply to Classic only." />
+          </StackPanel>
+
+          <StackPanel Spacing="8" IsVisible="{Binding IsClassicSelected}">
+            <TextBlock Text="Classic theme" Classes="sec" FontSize="12" />
             <StackPanel Orientation="Horizontal" Spacing="8">
               <Button Classes="seg" Classes.selected="{Binding IsDarkTheme}"
                       Command="{Binding SetThemeCommand}" CommandParameter="Dark" MinWidth="110">
@@ -37,7 +79,7 @@
           </StackPanel>
 
           <StackPanel Spacing="8">
-            <TextBlock Text="Accent" Classes="sec" FontSize="12" />
+            <TextBlock Text="Accent override" Classes="sec" FontSize="12" />
             <ItemsControl ItemsSource="{Binding AccentPresets}">
               <ItemsControl.ItemsPanel>
                 <ItemsPanelTemplate>
@@ -57,9 +99,9 @@
             </ItemsControl>
           </StackPanel>
 
-          <StackPanel Spacing="8">
+          <StackPanel Spacing="8" IsVisible="{Binding IsClassicSelected}">
             <StackPanel Orientation="Horizontal" Spacing="8">
-              <TextBlock Text="Glass tint" Classes="sec" FontSize="12" VerticalAlignment="Center" />
+              <TextBlock Text="Glass tint (Classic)" Classes="sec" FontSize="12" VerticalAlignment="Center" />
               <TextBlock Text="{Binding GlassOpacity, StringFormat={}{0:0%}}" Classes="ter" FontSize="11.5"
                          VerticalAlignment="Center" />
             </StackPanel>
@@ -81,7 +123,20 @@
           <ToggleSwitch IsChecked="{Binding StartMinimized}" Content="Start minimized to the tray" />
           <ToggleSwitch IsChecked="{Binding ShowToasts}" Content="Show a toast when a hotkey fires" />
           <ToggleSwitch IsChecked="{Binding SoundOnLaunch}" Content="Play a soft chime when a hotkey fires" />
-          <ToggleSwitch IsChecked="{Binding FollowSystemTheme}" Content="Follow the Windows dark/light setting" />
+          <ToggleSwitch IsChecked="{Binding FollowSystemTheme}" Content="Follow the Windows dark/light setting (Classic theme)"
+                        IsVisible="{Binding IsClassicSelected}" />
+          <ToggleSwitch IsChecked="{Binding StartPaused}" Content="Start paused — hotkeys stay off until you resume" />
+        </StackPanel>
+      </Border>
+
+      <!-- text expansion -->
+      <Border Classes="card">
+        <StackPanel Spacing="10">
+          <TextBlock Text="Text expansion" Classes="h2" />
+          <ToggleSwitch IsChecked="{Binding ExpansionShiftEnterNewline}"
+                        Content="Use Shift+Enter for new lines (for apps where Enter sends the message)" />
+          <TextBlock Classes="ter" FontSize="11" TextWrapping="Wrap"
+                     Text="Discord, Slack, Teams, WhatsApp and similar chat apps send on Enter. Turn this on and multi-line expansions insert line breaks with Shift+Enter there; leave it off for editors and documents where Enter starts a new line. Applies to typing an abbreviation and to Run now on an expansion." />
         </StackPanel>
       </Border>
 
@@ -156,10 +211,22 @@
                 <TextBlock Text="Open config folder" VerticalAlignment="Center" />
               </StackPanel>
             </Button>
+            <Button Command="{Binding ExportBackupCommand}">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Classes="glyph g12" Text="&#xE898;" VerticalAlignment="Center" />
+                <TextBlock Text="Export full backup" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <Button Command="{Binding ImportBackupCommand}">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Classes="glyph g12" Text="&#xE896;" VerticalAlignment="Center" />
+                <TextBlock Text="Restore backup" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
           </StackPanel>
-          <TextBlock Text="{Binding ConfigPath}" Classes="ter" FontSize="11" TextTrimming="CharacterEllipsis" />
-          <TextBlock Classes="ter" FontSize="11"
-                     Text="Shortcuts, theme and stats live in a single JSON file. Export/Import buttons on the Shortcuts page copy it anywhere." />
+          <TextBlock Text="{Binding ConfigPath}" Classes="ter" FontSize="12" TextTrimming="CharacterEllipsis" />
+          <TextBlock Classes="ter" FontSize="12" TextWrapping="Wrap"
+                     Text="Shortcuts, theme and stats live in a single JSON file. A full backup adds every profile, theme choice and setting on top — restore it on any machine. The Export/Import buttons on the Shortcuts page copy only shortcuts." />
         </StackPanel>
       </Border>
     </StackPanel>

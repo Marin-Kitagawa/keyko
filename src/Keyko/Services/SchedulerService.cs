@@ -28,9 +28,9 @@ public static class SchedulerService
     public static void SetScheduled(IEnumerable<ShortcutAction> actions)
     {
         lock (Gate)
+            // keep the real action references so LastFiredAt / RunCount persist to config
             _scheduled = actions
                 .Where(a => a.Enabled && a.Schedule != ScheduleMode.None)
-                .Select(a => a.Clone())
                 .ToList();
     }
 

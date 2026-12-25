@@ -1,9 +1,12 @@
 using System;
+using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
-using Avalonia.Media;
 using Avalonia.Interactivity;
+using Avalonia.Media;
+using Avalonia.Threading;
+using Avalonia.VisualTree;
 using Keyko.Services;
 using Keyko.ViewModels;
 using Keyko.Views.Pages;
@@ -32,6 +35,76 @@ public partial class MainWindow : Window
         DragZone.PointerPressed += OnDragZonePressed;
         ThemeToggle.Click += (_, _) => ToggleTheme();
         OpenSettings.Click += (_, _) => _vm?.SetPage(NavPage.Settings);
+        AddHandler(KeyDownEvent, OnWindowKeyDown, RoutingStrategies.Tunnel);
+        UiTheme.TagWindow(this);
+        UiTheme.ThemeApplied += UpdateThemeChrome;
+        UpdateThemeChrome();
+    }
+
+    /// <summary>
+    /// Classic keeps the acrylic glass material and the sun/moon toggle. Pastel themes draw an
+    /// opaque, theme-coloured backdrop instead: acrylic over the desktop washes pastel tints to gray.
+    /// </summary>
+    private void UpdateThemeChrome()
+    {
+        try
+        {
+            bool classic = UiTheme.IsClassic;
+            ThemeToggle.IsVisible = classic;
+            var glyph = this.FindControl<TextBlock>("ThemeToggleGlyph");
+            if (glyph is not null) glyph.Text = UiTheme.IsDark ? "\uE706" : "\uE708";
+            Acrylic.IsVisible = classic;
+            BaseWallpaper.IsVisible = !classic || App.IsSelftest;
+        }
+        catch { /* window may be closing */ }
+    }
+
+    /// <summary>Keyboard-first accelerators: Ctrl+N new, Ctrl+F search, Ctrl+1..4 pages, Ctrl+P pause, Ctrl+E export.</summary>
+    private void OnWindowKeyDown(object? sender, KeyEventArgs e)
+    {
+        if (_vm is null) return;
+        if (!e.KeyModifiers.HasFlag(KeyModifiers.Control)) return;
+        if (e.KeyModifiers.HasFlag(KeyModifiers.Alt)) return;
+
+        switch (e.Key)
+        {
+            case Key.N:
+                e.Handled = true;
+                _ = _vm.NewShortcutAsync();
+                break;
+            case Key.F:
+                e.Handled = true;
+                if (_vm.CurrentPage != NavPage.Shortcuts) _vm.SetPage(NavPage.Shortcuts);
+                Dispatcher.UIThread.Post(() =>
+                {
+                    var box = this.GetVisualDescendants().OfType<TextBox>().FirstOrDefault(t => t.Name == "SearchBox");
+                    box?.Focus();
+                    box?.SelectAll();
+                }, DispatcherPriority.Background);
+                break;
+            case Key.E when _vm.CurrentPage == NavPage.Shortcuts && e.KeyModifiers == KeyModifiers.Control:
+                e.Handled = true;
+                _ = _vm.ExportAsync();
+                break;
+            case Key.P:
+                e.Handled = true;
+                _vm.TogglePauseCommand.Execute(null);
+                break;
+            case Key.D1 or Key.D2 or Key.D3 or Key.D4:
+                e.Handled = true;
+                _vm.SetPage(e.Key switch
+                {
+                    Key.D1 => NavPage.Shortcuts,
+                    Key.D2 => NavPage.Insights,
+                    Key.D3 => NavPage.Settings,
+                    _ => NavPage.About,
+                });
+                break;
+            case Key.OemComma:
+                e.Handled = true;
+                _vm.SetPage(NavPage.Settings);
+                break;
+        }
     }
 
     private void WireVm()
@@ -67,11 +140,11 @@ public partial class MainWindow : Window
             // font diagnostics (selftest only)
             foreach (var (name, family) in new[]
             {
-                ("FiraCode-embedded", new FontFamily("avares://Keyko/Assets/Fonts/FiraCode.ttf#Fira Code")),
-                ("Lavishly-embedded", new FontFamily("avares://Keyko/Assets/Fonts/LavishlyYours-Regular.ttf#Lavishly Yours")),
-                ("Playfair-embedded", new FontFamily("avares://Keyko/Assets/Fonts/PlayfairDisplay.ttf#Playfair Display")),
-                ("FiraCode-filepath", new FontFamily(new Uri(AppContext.BaseDirectory), "FiraCodeNerdFont-Regular.ttf#Fira Code Nerd Font")),
-                ("Lavishly-filepath", new FontFamily(new Uri(AppContext.BaseDirectory), "LavishlyYours-Regular.ttf#Lavishly Yours")),
+                ("Parisienne-embedded", new FontFamily("avares://Keyko/Assets/Fonts/Parisienne-Regular.ttf#Parisienne")),
+                ("Ruthie-embedded", new FontFamily("avares://Keyko/Assets/Fonts/Ruthie-Regular.ttf#Ruthie")),
+                ("Tangerine-embedded", new FontFamily("avares://Keyko/Assets/Fonts/Tangerine-Regular.ttf#Tangerine")),
+                ("TangerineBold-embedded", new FontFamily("avares://Keyko/Assets/Fonts/Tangerine-Bold.ttf#Tangerine")),
+                ("Pristina-system", new FontFamily("Pristina")),
             })
             {
                 try
@@ -96,6 +169,7 @@ public partial class MainWindow : Window
     protected override void OnClosed(EventArgs e)
     {
         GlassService.Changed -= OnGlassChanged;
+        UiTheme.ThemeApplied -= UpdateThemeChrome;
         base.OnClosed(e);
     }
 
@@ -114,7 +188,7 @@ public partial class MainWindow : Window
         Pages.Content = page switch
         {
             NavPage.Settings => new SettingsPage { DataContext = vm.SettingsVM },
-            NavPage.Insights => new InsightsPage { DataContext = vm.InsightsVM },
+            NavPage.Insights => NewInsightsPage(vm),
             NavPage.About => new AboutPage(),
             _ => new ShortcutsPage { DataContext = vm },
         };
@@ -123,12 +197,21 @@ public partial class MainWindow : Window
             glyph.Text = UiTheme.IsDark ? "\uE706" : "\uE708"; // sun when dark, moon when light
     }
 
+    private static InsightsPage NewInsightsPage(MainViewModel vm)
+    {
+        var insights = vm.InsightsVM;
+        insights.Refresh();
+        return new InsightsPage { DataContext = insights };
+    }
+
     private void ToggleTheme()
     {
+        if (!UiTheme.IsClassic) return; // pastel themes are single-look; Classic owns dark/light
         var cfg = AppServices.Config;
         cfg.Settings.Theme = UiTheme.IsDark ? "Light" : "Dark";
-        UiTheme.Apply(Application.Current!, cfg.Settings.Theme, cfg.Settings.Accent1, cfg.Settings.Accent2);
+        UiTheme.Apply(Application.Current!, cfg.Settings);
         cfg.Save();
+        UpdateThemeChrome();
         ShowPage(_vm?.CurrentPage ?? NavPage.Shortcuts);
     }
 
@@ -162,6 +245,7 @@ public partial class MainWindow : Window
 
     public void BringToFrontFromTray()
     {
+        if (_allowClose) return;
         Show();
         if (WindowState == WindowState.Minimized)
             WindowState = WindowState.Normal;

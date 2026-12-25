@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>From tag to release artifacts · Keyko diagrams</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper: #FBF6F0; --color-ink: #3C2A35; --color-muted: #6E5364; --color-soft: #7A5F70; --color-accent: #A63C6E;
+      --font-sans: 'Geist', system-ui, sans-serif; --font-serif: 'Instrument Serif', Georgia, serif; --font-mono: 'Geist Mono', ui-monospace, monospace;
+    }
+    body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1320px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
+    h1 { font-family: var(--font-serif); font-size: clamp(1.6rem, 2.2vw + 0.8rem, 2.25rem); font-weight: 400; letter-spacing: -0.01em; line-height: 1.15; color: var(--color-ink); margin-bottom: 0.5rem; }
+    .intro { font-size: 0.95rem; line-height: 1.55; color: var(--color-muted); max-width: 72ch; margin-bottom: 1.4rem; }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Process · Diagram Design</p>
+    <h1>From tag to release artifacts</h1>
+    <p class="intro">One annotated tag is all it takes: each platform job publishes a self-contained single-file build, then a release job attaches the artifacts to the GitHub release.</p>
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="release-pipeline-title release-pipeline-desc">
+        <title id="release-pipeline-title">From tag to release artifacts</title>
+        <desc id="release-pipeline-desc">Process diagram: pushing a v* tag runs Windows, Linux and macOS build jobs whose zip and tar.gz artifacts are collected by a release job that creates or updates the GitHub release.</desc>
+        <defs>
+  <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(60,42,53,0.10)"/></pattern>
+  <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#6E5364"/></marker>
+  <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#A63C6E"/></marker>
+  <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#3F6FA8"/></marker>
+  <marker id="arrow-open" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polyline points="0 0, 8 3.5, 0 7" fill="none" stroke="#6E5364" stroke-width="1.2"/></marker>
+</defs>
+        <rect width="100%" height="100%" fill="#FBF6F0"/>
+        <rect width="100%" height="100%" fill="url(#dots)" opacity="0.45"/>
+<path d="M200,267 L218.0,267.0 Q226,267 226.0,259.0 L226.0,130.0 Q226,122 234.0,122.0 L272,122" fill="none" stroke="#6E5364" stroke-width="1.3" marker-end="url(#arrow)"/>
+<line x1="200" y1="282" x2="272" y2="282" stroke="#6E5364" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M200,297 L218.0,297.0 Q226,297 226.0,305.0 L226.0,434.0 Q226,442 234.0,442.0 L272,442" fill="none" stroke="#6E5364" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M472,122 L506.0,122.0 Q514,122 514.0,130.0 L514.0,242.0 Q514,250 522.0,250.0 L552,250" fill="none" stroke="#6E5364" stroke-width="1.3" marker-end="url(#arrow)"/>
+<line x1="472" y1="282" x2="552" y2="282" stroke="#6E5364" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M472,442 L506.0,442.0 Q514,442 514.0,434.0 L514.0,322.0 Q514,314 522.0,314.0 L552,314" fill="none" stroke="#6E5364" stroke-width="1.3" marker-end="url(#arrow)"/>
+<line x1="732" y1="282" x2="782" y2="282" stroke="#A63C6E" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+<rect x="40" y="252" width="160" height="60" rx="24" fill="rgba(60,42,53,0.03)" stroke="rgba(60,42,53,0.45)" stroke-width="1.1"/>
+<text x="120.0" y="277.0" fill="#3C2A35" font-size="12.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Push a v* tag</text>
+<text x="120.0" y="293.0" fill="#7A5F70" font-size="9.2" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">or run it manually</text>
+<rect x="272" y="84" width="200" height="76" rx="8" fill="#FFFFFF" stroke="#3C2A35" stroke-width="1.1"/>
+<rect x="284" y="94" width="51.2" height="14" rx="2" fill="rgba(60,42,53,0.05)"/><text x="290.0" y="104" fill="#7A5F70" font-size="7" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">WINDOWS</text>
+<text x="372.0" y="120.0" fill="#3C2A35" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Windows build</text>
+<text x="372.0" y="134.0" fill="#7A5F70" font-size="9.3" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">win-x64 · self-contained</text>
+<text x="372.0" y="147.5" fill="#7A5F70" font-size="9.3" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Keyko-&lt;ver&gt;-win-x64.zip</text>
+<rect x="272" y="244" width="200" height="76" rx="8" fill="#FFFFFF" stroke="#3C2A35" stroke-width="1.1"/>
+<rect x="284" y="254" width="124.0" height="14" rx="2" fill="rgba(60,42,53,0.05)"/><text x="290.0" y="264" fill="#7A5F70" font-size="7" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">LINUX · EXPERIMENTAL</text>
+<text x="372.0" y="280.0" fill="#3C2A35" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Linux build</text>
+<text x="372.0" y="294.0" fill="#7A5F70" font-size="9.3" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">linux-x64 · linux-arm64</text>
+<text x="372.0" y="307.5" fill="#7A5F70" font-size="9.3" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">tar.gz bundle + README</text>
+<rect x="272" y="404" width="200" height="76" rx="8" fill="#FFFFFF" stroke="#3C2A35" stroke-width="1.1"/>
+<rect x="284" y="414" width="124.0" height="14" rx="2" fill="rgba(60,42,53,0.05)"/><text x="290.0" y="424" fill="#7A5F70" font-size="7" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">MACOS · EXPERIMENTAL</text>
+<text x="372.0" y="440.0" fill="#3C2A35" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">macOS build</text>
+<text x="372.0" y="454.0" fill="#7A5F70" font-size="9.3" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">osx-arm64 · osx-x64</text>
+<text x="372.0" y="467.5" fill="#7A5F70" font-size="9.3" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">tar.gz · unsigned binary</text>
+<rect x="552" y="236" width="180" height="92" rx="8" fill="rgba(166,60,110,0.08)" stroke="#A63C6E" stroke-width="1.1"/>
+<rect x="564" y="246" width="45.6" height="14" rx="2" fill="rgba(166,60,110,0.12)"/><text x="570.0" y="256" fill="#A63C6E" font-size="7" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">GH CLI</text>
+<text x="642.0" y="280.0" fill="#3C2A35" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Attach to release</text>
+<text x="642.0" y="294.0" fill="#7A5F70" font-size="9.3" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">gh release create</text>
+<text x="642.0" y="307.5" fill="#7A5F70" font-size="9.3" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">upload --clobber on retry</text>
+<rect x="782" y="250" width="156" height="64" rx="24" fill="rgba(60,42,53,0.03)" stroke="rgba(60,42,53,0.45)" stroke-width="1.1"/>
+<text x="860.0" y="277.0" fill="#3C2A35" font-size="12.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Release published</text>
+<text x="860.0" y="293.0" fill="#7A5F70" font-size="9.2" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">notes = tag message</text>
+<text x="56" y="540" fill="#6E5364" font-size="14" font-style="italic" font-family="'Instrument Serif', Georgia, serif" text-anchor="start">One annotated tag starts three workflows; the release job downloads every artifact and posts them with the tag message as notes.</text>
+<text x="56" y="586" fill="#7A5F70" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">Keyko 1.5 · release pipeline</text><text x="904" y="586" fill="#7A5F70" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em" text-anchor="end">diagram-design · keyko skin</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

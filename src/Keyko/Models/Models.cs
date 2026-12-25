@@ -65,6 +65,16 @@ public enum SystemActionKind
 
     // tools
     ColorPicker, OcrRegion, CaseCycle, PauseKeyko,
+
+    // extra tools
+    ScreenshotFull, InsertDate, InsertTime, CloseWindow, SwitchApps,
+
+    // extra shell places & terminals
+    OpenTerminal, EmptyRecycleBin, OpenStartupApps, OpenRecent, OpenTempFolder, OpenControlPanel,
+
+    // extra settings pages
+    OpenSoundSettings, OpenBluetoothSettings, OpenDisplaySettings, OpenNetworkSettings,
+    OpenWindowsUpdate, OpenTaskbarSettings, OpenDefaultApps,
 }
 
 public static class SystemActionInfo
@@ -141,6 +151,30 @@ public static class SystemActionInfo
         (SystemActionKind.OcrRegion,          "Copy text from screen (OCR)", "\uE91B"),
         (SystemActionKind.CaseCycle,          "Cycle case of selection",   "\uE8E9"),
         (SystemActionKind.PauseKeyko,         "Pause / resume Keyko",      "\uE769"),
+
+        // extra tools
+        (SystemActionKind.ScreenshotFull,     "Screenshot full screen",    "\uE722"),
+        (SystemActionKind.InsertDate,         "Type today's date",         "\uE8BF"),
+        (SystemActionKind.InsertTime,         "Type the current time",     "\uE823"),
+        (SystemActionKind.CloseWindow,        "Close the active window",   "\uE711"),
+        (SystemActionKind.SwitchApps,         "Switch between apps",       "\uE8A9"),
+
+        // extra shell places & terminals
+        (SystemActionKind.OpenTerminal,       "Open a terminal window",    "\uE756"),
+        (SystemActionKind.EmptyRecycleBin,    "Empty the Recycle Bin",     "\uE74D"),
+        (SystemActionKind.OpenStartupApps,    "Open the Startup folder",   "\uE7E8"),
+        (SystemActionKind.OpenRecent,         "Open Recent files",         "\uE823"),
+        (SystemActionKind.OpenTempFolder,     "Open the Temp folder",      "\uE8B7"),
+        (SystemActionKind.OpenControlPanel,   "Open Control Panel",        "\uE713"),
+
+        // extra settings pages
+        (SystemActionKind.OpenSoundSettings,     "Open Sound settings",       "\uE767"),
+        (SystemActionKind.OpenBluetoothSettings, "Open Bluetooth settings",   "\uE702"),
+        (SystemActionKind.OpenDisplaySettings,   "Open Display settings",     "\uE7F4"),
+        (SystemActionKind.OpenNetworkSettings,   "Open Network settings",     "\uE774"),
+        (SystemActionKind.OpenWindowsUpdate,     "Open Windows Update",       "\uE896"),
+        (SystemActionKind.OpenTaskbarSettings,   "Open Taskbar settings",     "\uE7C4"),
+        (SystemActionKind.OpenDefaultApps,       "Open Default apps",         "\uE71D"),
     };
 
     public static string DisplayName(string? target) =>
@@ -172,6 +206,9 @@ public sealed class ShortcutAction
     public string? Hotkey { get; set; }
     public bool Enabled { get; set; } = true;
     public bool ShowToast { get; set; } = true;
+    public bool Favorite { get; set; }
+    /// <summary>Keep firing while the combo is held (omit MOD_NOREPEAT).</summary>
+    public bool AllowRepeat { get; set; }
     public string? Emoji { get; set; }
     public int RunCount { get; set; }
     public DateTime? LastUsedAt { get; set; }
@@ -230,7 +267,10 @@ public sealed class ShortcutAction
 
 public sealed class AppSettings
 {
-    public string Theme { get; set; } = "Dark"; // Dark | Light
+    /// <summary>"classic" = original Dark/Light engine; otherwise a skin id from Services/Skins.cs
+    /// ("vanity", "scrapbook", "cherry", "pillowfort", "cafe", "wildflower", "bubblegum").</summary>
+    public string Skin { get; set; } = "vanity";
+    public string Theme { get; set; } = "Dark"; // Dark | Light (classic skin only)
     public bool FollowSystemTheme { get; set; }
     public string Accent1 { get; set; } = "#F472B6";
     public string Accent2 { get; set; } = "#A78BFA";
@@ -240,12 +280,18 @@ public sealed class AppSettings
     public bool StartMinimized { get; set; } = true;
     public bool ShowToasts { get; set; } = true;
     public bool SoundOnLaunch { get; set; }
+    public bool StartPaused { get; set; }
+    /// <summary>Text expansion: send line breaks as Shift+Enter instead of Enter
+    /// (for chat apps such as Discord, Slack, Teams or WhatsApp where Enter sends).</summary>
+    public bool ExpansionShiftEnterNewline { get; set; }
     public string? SearchHotkey { get; set; } = "Ctrl+Alt+Space";
     public string? PauseHotkey { get; set; }
     public string? ProfileCycleHotkey { get; set; }
     public string ActiveProfile { get; set; } = "Default";
     public List<ProfileSet> Profiles { get; set; } = new();
     public List<string> GlobalAppExclusions { get; set; } = new();
+    /// <summary>Launches per day (yyyy-MM-dd → count), used by the Insights activity chart.</summary>
+    public Dictionary<string, int> DailyLaunches { get; set; } = new();
     public List<ShortcutAction> Shortcuts { get; set; } = new();
 }
 
@@ -264,6 +310,8 @@ public static class ShortcutActionExtensions
         Hotkey = a.Hotkey,
         Enabled = a.Enabled,
         ShowToast = a.ShowToast,
+        Favorite = a.Favorite,
+        AllowRepeat = a.AllowRepeat,
         Abbreviation = a.Abbreviation,
         HttpMethod = a.HttpMethod,
         Body = a.Body,

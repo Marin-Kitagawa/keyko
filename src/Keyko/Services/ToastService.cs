@@ -100,8 +100,8 @@ public sealed class ToastService
                 {
                     Text = subtitle,
                     FontFamily = (FontFamily?)Application.Current?.Resources["SerifItalic"],
-                    FontSize = 12.5,
-                    Opacity = 0.72,
+                    FontSize = 14,
+                    Opacity = 0.78,
                     TextWrapping = Avalonia.Media.TextWrapping.Wrap,
                 });
 

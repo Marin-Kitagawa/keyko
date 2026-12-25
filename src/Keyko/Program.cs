@@ -17,6 +17,17 @@ internal static class Program
     public static int Main(string[] args)
     {
         var selftest = args.Contains("--selftest");
+        // `Keyko.exe help` prints locally — no running instance required
+        if (!selftest && args.Length > 0 && args[0].Equals("help", StringComparison.OrdinalIgnoreCase))
+        {
+            CliService.AttachParentConsole();
+            Console.WriteLine(CliService.HelpText);
+            return 0;
+        }
+
+        if (!selftest && OperatingSystem.IsWindows() && CliService.IsCliCommand(args))
+            return CliService.RunClient(args);
+
         if (selftest)
         {
             // never touch the user's real profile while testing

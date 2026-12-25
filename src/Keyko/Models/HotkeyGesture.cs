@@ -14,9 +14,9 @@ public readonly record struct HotkeyGesture(Key Key, KeyModifiers Modifiers)
 
     public string Display => ToString().Replace("+", " + ");
 
-    public uint ToWin32Modifiers()
+    public uint ToWin32Modifiers(bool noRepeat = true)
     {
-        uint m = 0x4000; // MOD_NOREPEAT
+        uint m = noRepeat ? 0x4000u : 0u; // MOD_NOREPEAT unless the shortcut wants hold-to-repeat
         if (Modifiers.HasFlag(KeyModifiers.Control)) m |= 2;
         if (Modifiers.HasFlag(KeyModifiers.Alt)) m |= 1;
         if (Modifiers.HasFlag(KeyModifiers.Shift)) m |= 4;

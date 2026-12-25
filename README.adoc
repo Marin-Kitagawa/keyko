@@ -1,131 +1,67 @@
 = image:docs/animated_logo.gif[Keyko animated logo,width=140] Keyko ♡
+:toc: macro
+:toclevels: 2
+:sectanchors:
+:sectlinks:
+:icons: font
+:figure-caption!:
 
-A cozy, pastel, *global hotkey launcher* for Windows — press a key combination anywhere and make something happen: launch an app, open a folder, paste a snippet, run a key sequence, mute your mic, lock your PC…
+A cozy, pastel, *global hotkey launcher* for Windows — press a key combination anywhere and make something happen: launch an app, open a folder, paste a snippet, run a key sequence or a PowerShell script, fire a webhook, mute your mic, lock your PC…
 
-Keyko is a modern spiritual successor to the classic Clavier+ utility, rebuilt from scratch on Avalonia 11 and .NET 10 with an acrylic-glass UI, script typography and a hand-lettered pastel look.
+Keyko is a modern spiritual successor to the classic Clavier+ utility, rebuilt from scratch on Avalonia 11 and .NET 10 with acrylic glass, a hand-lettered pastel look, seven pastel themes plus Classic, and text expansion.
 
-image::screenshots/main.png[Keyko main window, width=920]
+image::screenshots/main.png[Keyko main window with the Vanity Desk theme,width=920]
 
-ifndef::env-github[]
-// GitHub renders AsciiDoc images fine; the attributes below only tune local AsciiDoctor output.
-endif::[]
+toc::[]
+
+NOTE: The detailed manual — every screen, every field, how-to recipes, the full CLI and configuration reference, all 71 system actions and the architecture notes — lives in the link:https://github.com/Marin-Kitagawa/keyko/wiki[project wiki]. This README is the short tour; the wiki sources are kept in +wiki/+.
 
 == ♡ Why Keyko
 
-Clavier+ proved that a launcher living entirely in the tray is one of the best quality-of-life tools Windows never shipped. Keyko keeps that idea and brings it into the present:
+* *One keystroke away* — 10 shortcut types with a live key recorder, conflict detection and hold-to-repeat
+* *71 built-in system actions* — media, volume, power, panels, window snapping, screen tools, shell places, settings pages, clipboard, mic mute… no external tools
+* *Templates that think* — +{date}+, +{time}+, +{clipboard}+, +{env:NAME}+, +{app}+ and more expand at fire time in text, webhooks, scripts and expansions
+* *A launcher, not just hotkeys* — press +Ctrl+Alt+Space+ for fuzzy search, a calculator, URL opening, hidden commands and web search
+* *Automation-friendly* — schedules, text expansion, profiles, per-app scoping, a CLI pipe, plus JSON export/import and full backups
+* *Cute and private* — seven pastel themes, per-user config, no accounts, no cloud, no telemetry
 
-* *Glassy modern UI* — acrylic desktop blur, warm plum darkness, Lavishly Yours script headings, Playfair Display body text with true italics, Fira Code keycaps, six pastel accent themes (Blossom, Rose, Peach, Lavender, Mint, Sky)
-* *38 built-in system actions* — media, volume, power, panels, shell places, clipboard, mic mute… no external tools needed
-* *Key sequences* — Clavier+-style macro syntax (`{Ctrl+C}`, `{Win+R}`, `{Delay 250}`) backed by layout-independent Unicode input
-* *Real feedback* — non-focus-stealing toasts, an armed-hotkeys counter, per-shortcut usage stats and a conflict banner that names the app that stole your combo
-* *Safe by construction* — GPG-signed releases, per-user installation, no admin required (optional elevated mode exists)
+== ♡ What's new in 1.5
 
-== ♡ Features
+* *Seven pastel themes plus Classic* — Vanity Desk, Ribbon Scrapbook, Cherry Ribbon, Pillowfort, Strawberry Milk Café, Wildflower Press and Bubblegum Chrome; switch them live from *Settings → Appearance* (see <<themes>>)
+* *Webhook and Script actions actually run* — HTTP requests with method, body and placeholders; hidden PowerShell scripts with stderr and a 30 s timeout reported as toasts
+* *Templates everywhere* — +{date}+, +{clipboard}+, +{env:NAME}+ and friends expand in snippets, targets, arguments, commands, webhooks, scripts and expansions
+* *Launcher overlay upgrades* — math (+12*3+), bare domains (+github.com+), hidden commands with a leading +>+ and a web-search fallback; results render with icons and subtitles
+* *18 new system actions* (71 total) — terminal, empty Recycle Bin, full-screen screenshot, date/time typing, close window, switch apps, settings pages, shell folders
+* *Favorites, sorting and a pause switch* on the Shortcuts page, plus +Ctrl+N+, +Ctrl+F+, +Ctrl+E+, +Ctrl+P+ and +Ctrl+1…4+
+* *Insights activity chart* — 14-day bars, today/week/all-time counters, top shortcut, busiest category, CSV export and a reset button
+* *Full backup and restore*, *start paused*, a *dynamic tray menu* and a fuller *CLI companion*
+* *Text expansion that behaves* — no hotkey needed (the abbreviation is the trigger), punctuation such as +:exh+ and +@mail+ works, multi-line replacements type real line breaks (plain *Enter*, or *Shift+Enter* via *Settings → Text expansion* for chat apps where Enter sends), and edits refresh the hook immediately
+* *Fixes* — scheduled runs update real counters, clipboard ring and app exclusions start with the app, and the launcher reads multi-line CLI replies properly
 
-=== Shortcuts
+== ♡ Install in a minute
+
+[[install-in-a-minute]]
 
 [cols="1,3"]
 |===
-|Type |What it does
+|Need |Detail
 
-|Application
-|Launch a program with arguments and a working directory
+|Windows 10 (19041+) or 11, x64
+|Release builds are self-contained single files — no runtime install.
 
-|Folder
-|Open a folder in File Explorer
+|.NET SDK 10 (optional)
+|Only for building from source; the project targets +net10.0-windows10.0.19041.0+.
 
-|Website
-|Open a URL in your default browser
-
-|Command
-|Run a shell command hidden via `cmd /c`
-
-|Text snippet
-|Copy text to the clipboard and paste it at the cursor, in any app
-
-|Key sequence
-|Send a full macro: literal text plus `{Enter}`, `{Ctrl+C}`, `{Win+R}`, `{Delay 250}`… in Clavier+ syntax
-
-|System action
-|38 built-in Windows actions (see <<system-actions, the table below>>)
+|PowerShell 5.1+ / Windows Terminal (optional)
+|Used by *Script* shortcuts, +Open a terminal window+ and the PowerShell fallback.
 |===
 
-Every shortcut gets:
+1. Grab +Keyko-<version>-win-x64.zip+ from the link:https://github.com/Marin-Kitagawa/keyko/releases[releases page], unzip it and run +Keyko.exe+.
+2. Keyko opens its window and stays in the tray. Closing the window hides it; quit from the tray's *Exit* or +Keyko.exe exit+.
+3. On first run it seeds seven demo shortcuts — five are armed right away (+Ctrl+Alt+E+, +Ctrl+Alt+N+, +Ctrl+Alt+G+, +Ctrl+Alt+A+, +Ctrl+Alt+M+).
+4. Try +Ctrl+Alt+Space+ for the launcher overlay, then pick your look in *Settings → Appearance*.
 
-* a *live key recorder* — click, press the combo, done (modifiers, F-keys, numpad, media keys)
-* *conflict detection* — Keyko warns when a combo is taken by another shortcut or another app, and names the app
-* an *enable toggle* — keep a shortcut configured but disarmed
-* *usage stats* — launch counter and last-used time
-* a *category chip* for filtering, plus duplicate and delete-with-undo
-
-=== System actions
-
-[[system-actions]]
-The built-in actions map directly onto Windows APIs — no child processes, no scripts:
-
-[cols="1,1"]
-|===
-|Group |Actions
-
-|Media & volume
-|Mute/unmute · volume up/down · play/pause · next/previous/stop track
-
-|Panels
-|Clipboard history · quick settings · notification center · widgets · search · Task View · cast · project · Start menu · Game Bar
-
-|Display
-|Monitor off · snipping overlay · emoji panel
-
-|Power & session
-|Lock · sleep · hibernate · restart · shut down
-
-|Windows & apps
-|Task Manager · show desktop · minimize all · Run dialog · File Explorer · Windows Settings
-
-|Shell places
-|Downloads · Documents · Pictures · Desktop · Recycle Bin
-
-|Clipboard & input
-|Clear clipboard · paste as plain text (Win+Ctrl+V) · microphone mute (Win+Alt+K)
-|===
-
-Shell-owned combos that Windows itself intercepts (Win+T, Win+G, Win+L…) can't be claimed by any launcher — Keyko detects this and tells you instead of failing silently.
-
-=== Trust & elevation
-
-* Optional *run as administrator*: one click relaunches elevated (UAC asks once); with launch-on-startup Keyko registers a scheduled task with highest privileges so logon starts elevated without a prompt
-* Autostart normally uses the classic HKCU Run key — the scheduled task is only created when admin mode is on
-* Single-instance guard with a graceful handover during relaunch
-
-== ♡ Screenshots
-
-.The shortcut editor with the live key recorder
-image::screenshots/editor.png[Editor, width=860]
-
-.Settings — theme, pastel accents, glass tint, behavior
-image::screenshots/settings.png[Settings, width=860]
-
-.About page
-image::screenshots/about.png[About, width=860]
-
-== ♡ How it works
-
-Keyko is a compact Avalonia MVVM application. The hotkey engine arms thread-level hotkeys on a dedicated pump thread (registration is thread-affine, so arming commands are marshalled onto that thread), and every launch flows through a single runner.
-
-.Architecture — layers and responsibilities
-image::diagrams/architecture.svg[Architecture diagram]
-
-.The life of a hotkey, from keypress to toast
-image::diagrams/hotkey-flow.svg[Hotkey flow diagram]
-
-What each of the 38 system actions maps onto:
-
-.System action mechanisms
-image::diagrams/system-actions.svg[System actions diagram]
-
-== ♡ Building
-
-You need the .NET SDK (10 or a recent 8/9 — retarget `net10.0-windows` if needed):
+Build from source:
 
 [source,bash]
 ----
@@ -133,56 +69,282 @@ git clone https://github.com/Marin-Kitagawa/keyko.git
 cd keyko
 dotnet build src/Keyko -c Release
 dotnet run --project src/Keyko -c Release
-----
 
-A self-contained single-file executable:
-
-[source,bash]
-----
+# self-contained single file
 dotnet publish src/Keyko -c Release -r win-x64 --self-contained true \
-  -p:PublishSingleFile=true \
-  -p:IncludeNativeLibrariesForSelfExtract=true \
-  -p:EnableCompressionInSingleFile=true \
-  -o dist
+  -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true \
+  -p:EnableCompressionInSingleFile=true -o dist
 ----
 
-Regenerating the application icons from a source PNG, rendering the D2 diagrams in this README, and running the visual self-test:
+IMPORTANT: Windows owns a few combos itself (+Win+L+, +Win+G+, +Win+T+, +Win+Tab+…). Those never reach a launcher; Keyko shows a conflict banner on the Shortcuts page and lists every refused combo in the hotkey doctor on *Insights*.
+
+== ♡ Themes
+
+[[themes]]
+Seven pastel themes are built in, plus the original +Classic+ (dark/light) engine. Open *Settings → Appearance* and tap a tile — every open window re-skins instantly, no restart. Each theme keeps the same four fonts and brings its own palette, surfaces, keycap shape and accent gradient.
+
+[cols="1,1,2"]
+|===
+|Theme |Id |Personality
+
+|Vanity Desk |+vanity+ |Powder-soft ivory and rose, porcelain keycaps (default)
+|Ribbon Scrapbook |+scrapbook+ |Cream paper, butter chips and label-sticker keycaps
+|Cherry Ribbon |+cherry+ |Dark cherry sidebar, blush paper and wine accents
+|Pillowfort |+pillowfort+ |Pastel lavender sky with pill keycaps and puffy radii
+|Strawberry Milk Café |+cafe+ |Warm milk, strawberry and cream with chunky cards
+|Wildflower Press |+wildflower+ |Cottagecore ivory, moss navigation and honey keycaps
+|Bubblegum Chrome |+bubblegum+ |Lilac Y2K gloss, embossed keycaps and pastel gradients
+|Classic |+classic+ |The original dark or light glass with follow-system-theme
+|===
+
+* *Own pastel backdrop* — every pastel theme paints its own opaque gradient background (derived from its palette) instead of relying on desktop acrylic, so no theme ever washes out to gray.
+* *Accent override* — the ten accent swatches below the theme tiles restyle the signature gradient on any theme; choosing a theme starts from its own accent.
+* *Classic only* — the Dark/Light toggle (sun/moon in the title bar), *Follow the Windows dark/light setting* and the *Glass tint* slider appear only while +Classic+ is selected; Classic keeps the original acrylic glass.
+* Saved as +"Skin": "vanity"+ (or another id) in +config.json+ — see the link:https://github.com/Marin-Kitagawa/keyko/wiki/Configuration-Reference[configuration reference] and the interactive design gallery in link:design-mockups-v3.html[design-mockups-v3.html].
+
+.The theme picker in Settings → Appearance, shown while Vanity Desk is active
+image::screenshots/settings-themes.png[The theme picker in Settings,width=900]
+
+== ♡ A quick tour
+
+[cols="1,2"]
+|===
+|Where |What you do there
+
+|*Shortcuts* page
+|Search, filter by category chips, mark favorites, sort, pause, import/export, and manage every row (run, edit, duplicate, delete with undo).
+|*Shortcut editor*
+|Pick one of 10 types, record the hotkey, set app scoping, schedules, placeholders and options — *Test run* tries it without saving.
+|*Insights* page
+|Activity chart, usage bars, hotkey doctor (armed / failed / no hotkey / paused), clipboard ring, CSV export and reset stats.
+|*Settings* page
+|Theme picker, accent override, glass tint, behavior toggles, text-expansion line-break mode (Enter or Shift+Enter), system hotkeys, profiles, app exclusions and backup/restore.
+|*Tray menu*
+|Open Keyko, Quick search, Pause/Resume, your top shortcuts (favorites first), Insights, Settings, Restart as administrator, Exit.
+|===
+
+.Shortcut editor — live key recorder, type chooser and test run
+image::screenshots/editor.png[Shortcut editor,width=860]
+
+Keyboard shortcuts inside Keyko: +Ctrl+N+ new shortcut · +Ctrl+F+ search · +Ctrl+E+ export · +Ctrl+P+ pause/resume · +Ctrl+1…4+ switch pages · +Ctrl+,+ settings · +Esc+ close dialogs.
+
+== ♡ Shortcut types
+
+[cols="1,3"]
+|===
+|Type |What it does
+
+|Application
+|Launches a program with arguments and working directory (all three expand placeholders).
+|Folder
+|Opens a folder in File Explorer.
+|Website
+|Opens a URL in the default browser.
+|Command
+|Runs +cmd /c <expanded target>+ hidden.
+|Text snippet
+|Expands placeholders, copies to the clipboard and pastes at the cursor in any app.
+|Key sequence
+|Sends a macro: +{Ctrl+C}+, +{Win+R}+, +{Enter}+, +{Shift down}…{Shift up}+, +{Delay 250}+, or literal text.
+|System action
+|One of 71 built-in Windows actions (see below).
+|Webhook
+|GET / POST / PUT / PATCH / DELETE / HEAD with an optional body; JSON body when it starts with +{+ or +[+.
+|Script
+|Runs hidden Windows PowerShell from stdin with a 30 s timeout; errors become toasts.
+|Text expansion
+|Type an abbreviation anywhere (+;sig+, +:exh+, +@mail+…) and Keyko replaces it as you type — no hotkey needed.
+|===
+
+Full syntax, key-sequence tokens and limitations: link:https://github.com/Marin-Kitagawa/keyko/wiki/Shortcut-Types[Shortcut types] on the wiki.
+
+=== Placeholders in one glance
+
+With the exception of key sequences and system actions, text fields expand at fire time:
+
++{clipboard}+ or +{selection}+ · +{date}+ · +{date:yyyy-MM-dd HH:mm}+ · +{time}+ · +{datetime}+ · +{env:NAME}+ · +{app}+ · +{title}+ · +{profile}+ · +{user}+ · +{home}+ · +{temp}+ · +{url:clipboard}+ · +{upper:clipboard}+ · +{lower:clipboard}+ · +{trim:clipboard}+ · +{oneline:clipboard}+
+
+[source,text]
+----
+https://www.google.com/search?q={url:clipboard}     search the web for what you copied
+## {date} — {title}{Enter}                          dated heading in a notes app
+{"text": "Deploy finished {date} at {time}"}         JSON webhook body
+----
+
+Unknown placeholders stay untouched, so JSON and code braces survive. See the wiki's link:https://github.com/Marin-Kitagawa/keyko/wiki/Shortcut-Types#placeholders-templates[placeholders table] for value details.
+
+== ♡ System actions
+
+71 actions, each one callable with no scripts or extra tools:
+
+[cols="1,1,3"]
+|===
+|Group |Count |Includes
+
+|Media & volume |7 |mute, volume up/down, play/pause, next/previous/stop track
+|Panels & shells |10 |clipboard history, quick settings, notification center, widgets, search, Task View, cast, project, Start menu, Game Bar
+|Display & screen |4 |monitor off, snip, full-screen screenshot, emoji panel
+|Power & session |5 |lock, sleep, hibernate, restart, shut down
+|Windows & apps |8 |Task Manager, show desktop, minimize all, Run dialog, File Explorer, Settings, close window, switch apps
+|Shell places & terminals |11 |Downloads, Documents, Pictures, Desktop, Recycle Bin, empty Recycle Bin, terminal, Startup, Recent, Temp, Control Panel
+|Clipboard & input |5 |clear clipboard, paste as plain text, mic mute, type date, type time
+|Window management |10 |snap left/right, maximize, always on top, transparency up/down, desktops next/prev/move
+|Tools |4 |color picker, screen OCR, cycle case of selection, pause/resume Keyko
+|Settings pages |7 |Sound, Bluetooth, Display, Network, Windows Update, Taskbar, Default apps
+|===
+
+image::docs/diagrams/png/system-actions.png[How the 71 system actions reach Windows,width=900]
+
+The complete list with every +Target+ name is in the wiki: link:https://github.com/Marin-Kitagawa/keyko/wiki/System-Actions[System actions].
+
+== ♡ Launcher overlay
+
+Press +Ctrl+Alt+Space+ (or tray → *Quick search…*). The overlay takes focus, ranks results live and closes on +Esc+.
+
+* +> ipconfig+ — runs a hidden +cmd /c+ command
+* +12*3+1+ or +sqrt(16)+ — calculator; Enter copies the result
+* +github.com+ — opens the domain in your browser
+* anything else — fuzzy-ranked shortcuts (favorites and frequent ones first), system actions and Start Menu apps, with a *Search the web for “…”* row always last
+
+image::docs/diagrams/png/launcher-flow.png[How the launcher answers a query,width=860]
+
+Details and ranking rules: wiki → link:https://github.com/Marin-Kitagawa/keyko/wiki/Launcher-Overlay[Launcher overlay].
+
+== ♡ CLI companion
+
+The running app hosts a named pipe, so a terminal can drive it. +Keyko.exe help+ works without the app; the other verbs need it running.
 
 [source,bash]
 ----
-dotnet run --project tools/IconGen -- src/Keyko/Assets --from path\\to\\logo.png
-path\\to\\d2 diagrams\\architecture.d2 diagrams\\architecture.svg
-dotnet run --project tools/FontSampler -- path\\to\\fonts out.png
-Keyko.exe --selftest out1.png out2.png out3.png out4.png
+Keyko.exe status                       live · profile Default · 5 armed · 7 shortcuts
+Keyko.exe list [filter]                Name — Hotkey lines
+Keyko.exe run "File Explorer"          run a shortcut now
+Keyko.exe pause | resume | toggle      global pause flag
+Keyko.exe profile [name] | profiles    switch / list profiles
+Keyko.exe stats [name] | search <q>    usage counters or lookup
+Keyko.exe enable <name> | disable <name>
+Keyko.exe add "Name | Snippet | Hello {user} | Ctrl+Alt+H"
+Keyko.exe remove <name>
+Keyko.exe export C:\backup\keyko-shortcuts.json
+Keyko.exe reload | open | version | help
 ----
 
-`--selftest` renders UI screenshots without activating a window or synthesizing input (safe while you're gaming); add `--keep-open` to keep the app alive for live window captures.
+Full verb reference, response formats and protocol notes: wiki → link:https://github.com/Marin-Kitagawa/keyko/wiki/CLI-Reference[CLI companion].
 
-== ♡ Configuration
+== ♡ Automation in brief
 
-Everything lives in one human-readable JSON file (override the location with the `KEYKO_CONFIG_DIR` environment variable):
+* *Scheduling* — every N minutes or daily at +HH:mm+; scheduled shortcuts need no hotkey and respect global pause.
+* *Per-app scoping* — +Only in these apps+ / +Never in these apps+ on each shortcut (process names without +.exe+, semicolon-separated); global *App exclusions* put Keyko to sleep everywhere in chosen apps.
+* *Pause* — +Ctrl+P+, the Pause chip, the tray, the +PauseKeyko+ system action, a dedicated system hotkey, or +Keyko.exe pause+; enable *Start paused* to launch silent.
+* *Profiles* — named shortcut sets; switch from Settings, the tray cycle hotkey or +Keyko.exe profile <name>+.
+* *Backups* — Shortcuts page *Export/Import* moves shortcuts only; *Settings → Data* exports or restores a full backup (all profiles, theme, skin, settings, usage).
 
+Recipes and rules: wiki → link:https://github.com/Marin-Kitagawa/keyko/wiki/Automation[Automation] and link:https://github.com/Marin-Kitagawa/keyko/wiki/Using-Keyko[Using Keyko].
+
+== ♡ Configuration at a glance
+
+Everything lives in +%APPDATA%\Keyko\config.json+ (override the folder with +KEYKO_CONFIG_DIR+). Saves are atomic (+.tmp+ then move); +Keyko.exe reload+ re-reads the file live.
+
+[source,json]
 ----
-%APPDATA%\\Keyko\\config.json
+{
+  "Skin": "vanity",
+  "Theme": "Dark",
+  "Accent1": "#D15E90",
+  "Accent2": "#B8447A",
+  "GlassTintOpacity": 0.84,
+  "StartMinimized": true,
+  "StartPaused": false,
+  "ExpansionShiftEnterNewline": false,
+  "SearchHotkey": "Ctrl+Alt+Space",
+  "ActiveProfile": "Default",
+  "GlobalAppExclusions": ["cs2", "valorant"],
+  "DailyLaunches": { "2026-12-25": 12 },
+  "Shortcuts": [
+    {
+      "Id": "9f2c4d1e7a6b4f0e8d3c2b1a0f9e8d7c",
+      "Name": "Meeting notes",
+      "Category": "Text",
+      "Type": 4,
+      "Target": "## {date} — {title}",
+      "Hotkey": "Ctrl+Alt+M",
+      "Enabled": true,
+      "Favorite": true,
+      "RunCount": 12
+    }
+  ]
+}
 ----
 
-Shortcuts, theme, accent, glass tint and usage stats are all in there — and the *Export / Import* buttons on the Shortcuts page move the whole profile between machines.
+* +Skin+ is +vanity+, +scrapbook+, +cherry+, +pillowfort+, +cafe+, +wildflower+, +bubblegum+ or +classic+. +Theme+, +GlassTintOpacity+ and +FollowSystemTheme+ are used by +Classic+; every skin also accepts an accent override via +Accent1/2+.
+* Enums are stored as numbers: +Type+ 0 Application · 1 Folder · 2 Url · 3 Command · 4 Snippet · 5 KeySequence · 6 System · 7 Webhook · 8 Script · 9 Expansion; +Schedule+ 0 None · 1 Interval · 2 Daily.
+* +Profiles+ holds each profile's shortcut list; +Shortcuts+ mirrors the active profile.
+* The complete field-by-field reference (every setting, every shortcut field, a full sample, edit tips): wiki → link:https://github.com/Marin-Kitagawa/keyko/wiki/Configuration-Reference[Configuration reference] and its config model diagram.
 
-== ♡ Release pipeline
+== ♡ How it works
 
-Pushing a signed `v*` tag builds Windows, Linux and macOS artifacts on GitHub Actions and publishes them as a release with notes taken from the tag annotation.
+Keyko is a compact Avalonia MVVM app. The hotkey engine registers thread-level hotkeys on a dedicated pump thread; the pump only checks pause and foreground scope, then posts the action to the UI thread where a single runner (+ActionRunner+) expands templates, dispatches by type and reports back with a toast and usage stats.
 
-.From tag to five installers
-image::diagrams/release-pipeline.svg[Release pipeline diagram]
+image::docs/diagrams/png/architecture.png[Keyko architecture at a glance,width=1000]
 
-NOTE: Linux and macOS builds are experimental — the hotkey engine is Windows-only today, so those builds run with the UI, snippets and theming but without global hotkeys. macOS binaries are unsigned (right-click → Open on first launch).
+image::docs/diagrams/png/hotkey-flow.png[From keypress to action,width=820]
+
+image::docs/diagrams/png/hotkey-sequence.png[A hotkey across four threads,width=860]
+
+More diagrams — shortcut state machine, launcher flow, config model and more — plus the thread table, service responsibilities, extension points and launcher pipeline live in the wiki: link:https://github.com/Marin-Kitagawa/keyko/wiki/Architecture[Architecture].
+
+== ♡ Repository tour
+
+[source,text]
+----
+src/Keyko/               Avalonia app: App, Models, Services, ViewModels, Views, Themes, Interop, Selftest
+  Services/Skins.cs      the seven pastel themes (palettes + previews)
+  Services/Theme.cs      UiTheme (classic + skins), AccentForeground logic, GlassService
+  Services/ActionRunner.cs, HotkeyService.cs, ExpansionService.cs, SchedulerService.cs, CliService.cs, ...
+docs/diagrams/           8 Diagram Design sources (.html), png/ exports and build_diagrams.py
+wiki/                    Markdown sources for the GitHub wiki + publish-wiki.ps1
+screenshots/             app screenshots, theme gallery and mockups-v3/ previews
+design-mockups-v3.html   interactive design gallery (8 mockups) that inspired the themes
+tools/                   IconGen, font samplers, probes, capture helpers
+releases/                release notes and packaged zips
+.github/workflows/       release-windows / release-linux / release-macos
+----
+
+== ♡ Building, testing, releasing
+
+*Build and publish* — the commands are in <<install-in-a-minute>> above; the published +dist\Keyko.exe+ is a compressed self-contained single file.
+*Self-test* — +Keyko.exe --selftest main.png editor.png settings.png about.png insights.png+ renders screenshots and runs 27 pure-logic checks (calculator, templates, hotkeys, 71 system actions, CLI verbs) without registering hotkeys or touching your real profile; it uses +%TEMP%\Keyko.Selftest+ as config.
+
+Pushing an annotated +v*+ tag runs three GitHub Actions workflows (Windows, Linux x64/arm64, macOS arm64/x64); a release job collects the artifacts and creates or updates the GitHub release using the tag message as notes. Linux and macOS binaries are experimental (no global hotkeys, tray autostart or overlays) and nothing is code-signed.
+
+image::docs/diagrams/png/release-pipeline.png[From tag to release artifacts,width=860]
+
+More — tooling table, release details, extension points: wiki → link:https://github.com/Marin-Kitagawa/keyko/wiki/Development[Development].
+
+== ♡ Help and the wiki
+
+[cols="1,1"]
+|===
+|Question |Wiki page
+
+|How do I start? |link:https://github.com/Marin-Kitagawa/keyko/wiki/Getting-Started[Getting started]
+|Every button, page and setting in the app |link:https://github.com/Marin-Kitagawa/keyko/wiki/Using-Keyko[Using Keyko]
+|How do I …? recipes for webhooks, scripts, expansions, schedules, backups |link:https://github.com/Marin-Kitagawa/keyko/wiki/Automation[Automation] · link:https://github.com/Marin-Kitagawa/keyko/wiki/Shortcut-Types[Shortcut types]
+|A hotkey does not fire |link:https://github.com/Marin-Kitagawa/keyko/wiki/Troubleshooting[Troubleshooting] · link:https://github.com/Marin-Kitagawa/keyko/wiki/FAQ[FAQ]
+|All diagram sources and diagrams |link:https://github.com/Marin-Kitagawa/keyko/wiki/Architecture[Architecture] · link:https://github.com/Marin-Kitagawa/keyko/wiki/Home[Wiki home]
+|===
+
+Quick fixes: check the conflict banner and *Insights → Hotkey doctor*; resume with +Ctrl+P+; make sure the foreground app is not excluded or out of scope; for elevated windows enable *Run with administrator rights*.
+
+Wiki pages are written from the +wiki/+ folder in this repository and published with +pwsh -File wiki\publish-wiki.ps1+.
 
 == ♡ Credits
 
 Keyko's shape is a love letter to the classic *Clavier+* utility — the original proof that a tray-resident hotkey launcher is all the desktop helper you need.
 
-* Built with link:https://avaloniaui.net[Avalonia UI], .NET 10, CommunityToolkit.Mvvm and Fira Code
-* Fonts: Lavishly Yours, Playfair Display, Fira Code (all SIL Open Font License)
-* Icons: Segoe Fluent Icons
+* Built with link:https://avaloniaui.net[Avalonia UI], .NET 10 and CommunityToolkit.Mvvm
+* Fonts: Parisienne, Ruthie, Tangerine (SIL Open Font License, bundled) and Pristina (Windows system font) — see +src/Keyko/Assets/Fonts/FONT-LICENSES.md+
+* Icons: Segoe Fluent Icons / Segoe MDL2 Assets (Windows system fonts)
+* Diagrams: drawn with the Diagram Design skill using the +keyko+ profile (ivory-blush paper, plum ink, pastel-rose accent); sources and 2× exports in +docs/diagrams/+
 
 made with ♡ and pastel glass

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How the launcher answers a query · Keyko diagrams</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper: #FBF6F0; --color-ink: #3C2A35; --color-muted: #6E5364; --color-soft: #7A5F70; --color-accent: #A63C6E;
+      --font-sans: 'Geist', system-ui, sans-serif; --font-serif: 'Instrument Serif', Georgia, serif; --font-mono: 'Geist Mono', ui-monospace, monospace;
+    }
+    body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1320px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
+    h1 { font-family: var(--font-serif); font-size: clamp(1.6rem, 2.2vw + 0.8rem, 2.25rem); font-weight: 400; letter-spacing: -0.01em; line-height: 1.15; color: var(--color-ink); margin-bottom: 0.5rem; }
+    .intro { font-size: 0.95rem; line-height: 1.55; color: var(--color-muted); max-width: 72ch; margin-bottom: 1.4rem; }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Flowchart · Diagram Design</p>
+    <h1>How the launcher answers a query</h1>
+    <p class="intro">Special prefixes get first refusal; every other keystroke becomes a ranked shortlist of shortcuts, system actions and Start Menu apps, with a web search row as the safety net.</p>
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="launcher-flow-title launcher-flow-desc">
+        <title id="launcher-flow-title">How the launcher answers a query</title>
+        <desc id="launcher-flow-desc">Flowchart of the launcher overlay: a leading &gt; runs a hidden command, math is evaluated, domains open in the browser, and everything else is fuzzy-ranked with a web-search fallback.</desc>
+        <defs>
+  <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(60,42,53,0.10)"/></pattern>
+  <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#6E5364"/></marker>
+  <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#A63C6E"/></marker>
+  <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#3F6FA8"/></marker>
+  <marker id="arrow-open" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polyline points="0 0, 8 3.5, 0 7" fill="none" stroke="#6E5364" stroke-width="1.2"/></marker>
+</defs>
+        <rect width="100%" height="100%" fill="#FBF6F0"/>
+        <rect width="100%" height="100%" fill="url(#dots)" opacity="0.45"/>
+<line x1="360" y1="64" x2="360" y2="84" stroke="#6E5364" stroke-width="1.3" marker-end="url(#arrow)"/>
+<polygon points="360,84 496,134 360,184 224,134" fill="#FFFFFF" stroke="#3C2A35" stroke-width="1.1"/>
+<text x="360" y="131" fill="#3C2A35" font-size="12.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Starts with &gt; ?</text>
+<text x="360" y="147" fill="#7A5F70" font-size="9.2" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">hidden command mode</text>
+<polygon points="360,224 492,272 360,320 228,272" fill="#FFFFFF" stroke="#3C2A35" stroke-width="1.1"/>
+<text x="360" y="269" fill="#3C2A35" font-size="12.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Math or URL?</text>
+<text x="360" y="285" fill="#7A5F70" font-size="9.2" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">12*3 · github.com</text>
+<line x1="360" y1="184" x2="360" y2="224" stroke="#6E5364" stroke-width="1.3" marker-end="url(#arrow)"/>
+<line x1="496" y1="134" x2="600" y2="134" stroke="#6E5364" stroke-width="1.3" marker-end="url(#arrow)"/>
+<line x1="492" y1="272" x2="600" y2="272" stroke="#6E5364" stroke-width="1.3" marker-end="url(#arrow)"/>
+<line x1="360" y1="320" x2="360" y2="356" stroke="#6E5364" stroke-width="1.3" marker-end="url(#arrow)"/>
+<line x1="360" y1="436" x2="360" y2="478" stroke="#A63C6E" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+<rect x="348.2" y="196.5" width="23.6" height="15" rx="2" fill="#FBF6F0"/><text x="360" y="207.1" fill="#6E5364" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NO</text>
+<rect x="348.2" y="330.5" width="23.6" height="15" rx="2" fill="#FBF6F0"/><text x="360" y="341.1" fill="#6E5364" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NO</text>
+<rect x="533.3" y="108.5" width="29.3" height="15" rx="2" fill="#FBF6F0"/><text x="548" y="119.1" fill="#A63C6E" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">YES</text>
+<rect x="530.3" y="246.5" width="29.3" height="15" rx="2" fill="#FBF6F0"/><text x="545" y="257.1" fill="#A63C6E" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">YES</text>
+<rect x="250" y="16" width="220" height="48" rx="24" fill="rgba(60,42,53,0.03)" stroke="rgba(60,42,53,0.45)" stroke-width="1.1"/>
+<text x="360.0" y="35.0" fill="#3C2A35" font-size="12.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Launcher opens</text>
+<text x="360.0" y="51.0" fill="#7A5F70" font-size="9.2" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Ctrl+Alt+Space or the tray</text>
+<rect x="600" y="104" width="280" height="60" rx="24" fill="rgba(60,42,53,0.03)" stroke="rgba(60,42,53,0.45)" stroke-width="1.1"/>
+<text x="740.0" y="129.0" fill="#3C2A35" font-size="12.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Hidden cmd /c</text>
+<text x="740.0" y="145.0" fill="#7A5F70" font-size="9.2" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">the rest of the query is the command</text>
+<rect x="600" y="240" width="280" height="62" rx="24" fill="rgba(60,42,53,0.03)" stroke="rgba(60,42,53,0.45)" stroke-width="1.1"/>
+<text x="740.0" y="266.0" fill="#3C2A35" font-size="12.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Act on the result</text>
+<text x="740.0" y="282.0" fill="#7A5F70" font-size="9.2" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">math copies · domain opens browser</text>
+<rect x="210" y="356" width="300" height="80" rx="8" fill="rgba(166,60,110,0.08)" stroke="#A63C6E" stroke-width="1.1"/>
+<text x="360.0" y="387.0" fill="#3C2A35" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Score and rank the results</text>
+<text x="360.0" y="401.0" fill="#7A5F70" font-size="9.3" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">shortcuts · system actions · Start-menu apps</text>
+<text x="360.0" y="414.5" fill="#7A5F70" font-size="9.3" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">best 14 · favourites first · web row last</text>
+<rect x="200" y="478" width="320" height="58" rx="24" fill="rgba(60,42,53,0.03)" stroke="rgba(60,42,53,0.45)" stroke-width="1.1"/>
+<text x="360.0" y="502.0" fill="#3C2A35" font-size="12.5" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Enter runs the top hit</text>
+<text x="360.0" y="518.0" fill="#7A5F70" font-size="9.2" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">arrows choose · Esc closes</text>
+<text x="56" y="586" fill="#7A5F70" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">Keyko 1.5 · launcher overlay flow</text><text x="904" y="586" fill="#7A5F70" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em" text-anchor="end">diagram-design · keyko skin</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

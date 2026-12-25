@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The config.json model · Keyko diagrams</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper: #FBF6F0; --color-ink: #3C2A35; --color-muted: #6E5364; --color-soft: #7A5F70; --color-accent: #A63C6E;
+      --font-sans: 'Geist', system-ui, sans-serif; --font-serif: 'Instrument Serif', Georgia, serif; --font-mono: 'Geist Mono', ui-monospace, monospace;
+    }
+    body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1320px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
+    h1 { font-family: var(--font-serif); font-size: clamp(1.6rem, 2.2vw + 0.8rem, 2.25rem); font-weight: 400; letter-spacing: -0.01em; line-height: 1.15; color: var(--color-ink); margin-bottom: 0.5rem; }
+    .intro { font-size: 0.95rem; line-height: 1.55; color: var(--color-muted); max-width: 72ch; margin-bottom: 1.4rem; }
+    svg { width: 100%; min-width: 1000px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">ER / data model · Diagram Design</p>
+    <h1>The config.json model</h1>
+    <p class="intro">Everything Keyko remembers is one AppSettings object: theme and behaviour settings, the active profile, the daily activity map, and the shortcut lists inside each profile.</p>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="config-model-title config-model-desc">
+        <title id="config-model-title">The config.json model</title>
+        <desc id="config-model-desc">Entity relationship diagram: AppSettings holds profiles and the live shortcut list, each ProfileSet holds shortcuts, and ShortcutAction carries trigger, action, scoping, schedule and usage fields.</desc>
+        <defs>
+  <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(60,42,53,0.10)"/></pattern>
+  <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#6E5364"/></marker>
+  <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#A63C6E"/></marker>
+  <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#3F6FA8"/></marker>
+  <marker id="arrow-open" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polyline points="0 0, 8 3.5, 0 7" fill="none" stroke="#6E5364" stroke-width="1.2"/></marker>
+</defs>
+        <rect width="100%" height="100%" fill="#FBF6F0"/>
+        <rect width="100%" height="100%" fill="url(#dots)" opacity="0.45"/>
+<line x1="356" y1="136" x2="620" y2="136" stroke="#6E5364" stroke-width="1.2"/>
+<line x1="762" y1="164" x2="762" y2="244" stroke="#6E5364" stroke-width="1.2"/>
+<line x1="356" y1="388" x2="620" y2="388" stroke="#6E5364" stroke-width="1.2"/>
+<rect x="447.3" y="111.5" width="81.4" height="15" rx="2" fill="#FBF6F0"/><text x="488" y="122.1" fill="#6E5364" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">has profiles</text>
+<rect x="718.4" y="196.5" width="87.1" height="15" rx="2" fill="#FBF6F0"/><text x="762" y="207.1" fill="#6E5364" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">has shortcuts</text>
+<rect x="424.2" y="363.5" width="127.6" height="15" rx="2" fill="#FBF6F0"/><text x="488" y="374.1" fill="#6E5364" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">active list (mirror)</text>
+<rect x="366.1" y="114.5" width="15.8" height="15" rx="2" fill="#FBF6F0"/>
+<text x="374" y="125" fill="#6E5364" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">1</text>
+<rect x="585.4" y="114.5" width="33.1" height="15" rx="2" fill="#FBF6F0"/>
+<text x="602" y="125" fill="#6E5364" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">0..*</text>
+<rect x="372.1" y="366.5" width="15.8" height="15" rx="2" fill="#FBF6F0"/>
+<text x="380" y="377" fill="#6E5364" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">1</text>
+<rect x="579.4" y="366.5" width="33.1" height="15" rx="2" fill="#FBF6F0"/>
+<text x="596" y="377" fill="#6E5364" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">0..*</text>
+<rect x="774" y="170.5" width="15.8" height="15" rx="2" fill="#FBF6F0"/>
+<text x="779" y="181" fill="#6E5364" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">1</text>
+<rect x="782" y="222.5" width="33.1" height="15" rx="2" fill="#FBF6F0"/>
+<text x="787" y="233" fill="#6E5364" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">0..*</text>
+<rect x="56" y="64" width="300" height="340" rx="8" fill="rgba(166,60,110,0.08)" stroke="#A63C6E" stroke-width="1.1"/>
+<path d="M56,106 V72 Q56,64 64,64 H348 Q356,64 356,72 V106 Z" fill="rgba(166,60,110,0.12)"/>
+<line x1="56" y1="106" x2="356" y2="106" stroke="rgba(60,42,53,0.14)" stroke-width="1"/>
+<rect x="66" y="72" width="112.8" height="14" rx="2" fill="rgba(166,60,110,0.12)"/><text x="72.0" y="82" fill="#A63C6E" font-size="7" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">ROOT · JSON OBJECT</text>
+<text x="68" y="100" fill="#3C2A35" font-size="13.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">AppSettings</text>
+<text x="70" y="126.0" fill="#3C2A35" font-size="9.2" font-family="'Geist Mono', ui-monospace, monospace">Theme : &quot;Dark&quot; | &quot;Light&quot;</text>
+<text x="70" y="142.0" fill="#3C2A35" font-size="9.2" font-family="'Geist Mono', ui-monospace, monospace">Accent1 · Accent2 : hex</text>
+<text x="70" y="158.0" fill="#3C2A35" font-size="9.2" font-family="'Geist Mono', ui-monospace, monospace">GlassTintOpacity : 0.30–0.95</text>
+<text x="70" y="174.0" fill="#3C2A35" font-size="9.2" font-family="'Geist Mono', ui-monospace, monospace">FollowSystemTheme : bool</text>
+<text x="70" y="190.0" fill="#3C2A35" font-size="9.2" font-family="'Geist Mono', ui-monospace, monospace">LaunchOnStartup · StartMinimized</text>
+<text x="70" y="206.0" fill="#3C2A35" font-size="9.2" font-family="'Geist Mono', ui-monospace, monospace">RunAsAdmin · StartPaused</text>
+<text x="70" y="222.0" fill="#3C2A35" font-size="9.2" font-family="'Geist Mono', ui-monospace, monospace">ShowToasts · SoundOnLaunch</text>
+<text x="70" y="238.0" fill="#3C2A35" font-size="9.2" font-family="'Geist Mono', ui-monospace, monospace">SearchHotkey · PauseHotkey</text>
+<text x="70" y="254.0" fill="#3C2A35" font-size="9.2" font-family="'Geist Mono', ui-monospace, monospace">ProfileCycleHotkey</text>
+<text x="70" y="270.0" fill="#3C2A35" font-size="9.2" font-family="'Geist Mono', ui-monospace, monospace">ActiveProfile : string</text>
+<text x="70" y="286.0" fill="#3C2A35" font-size="9.2" font-family="'Geist Mono', ui-monospace, monospace">GlobalAppExclusions : string[]</text>
+<text x="70" y="302.0" fill="#3C2A35" font-size="9.2" font-family="'Geist Mono', ui-monospace, monospace">DailyLaunches : { date: count }</text>
+<text x="70" y="318.0" fill="#6E5364" font-size="9.2" font-family="'Geist Mono', ui-monospace, monospace">→ Profiles : ProfileSet[]</text>
+<text x="70" y="334.0" fill="#6E5364" font-size="9.2" font-family="'Geist Mono', ui-monospace, monospace">→ Shortcuts : ShortcutAction[]</text>
+<rect x="620" y="64" width="284" height="100" rx="8" fill="#FFFFFF" stroke="#3C2A35" stroke-width="1.1"/>
+<path d="M620,106 V72 Q620,64 628,64 H896 Q904,64 904,72 V106 Z" fill="rgba(60,42,53,0.05)"/>
+<line x1="620" y1="106" x2="904" y2="106" stroke="rgba(60,42,53,0.14)" stroke-width="1"/>
+<rect x="630" y="72" width="45.6" height="14" rx="2" fill="rgba(60,42,53,0.05)"/><text x="636.0" y="82" fill="#7A5F70" font-size="7" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">ENTITY</text>
+<text x="632" y="100" fill="#3C2A35" font-size="13.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">ProfileSet</text>
+<text x="634" y="126.0" fill="#3C2A35" font-size="9.2" font-family="'Geist Mono', ui-monospace, monospace">Name : string</text>
+<text x="634" y="142.0" fill="#6E5364" font-size="9.2" font-family="'Geist Mono', ui-monospace, monospace">→ Shortcuts : ShortcutAction[]</text>
+<rect x="620" y="244" width="284" height="276" rx="8" fill="#FFFFFF" stroke="#3C2A35" stroke-width="1.1"/>
+<path d="M620,286 V252 Q620,244 628,244 H896 Q904,244 904,252 V286 Z" fill="rgba(60,42,53,0.05)"/>
+<line x1="620" y1="286" x2="904" y2="286" stroke="rgba(60,42,53,0.14)" stroke-width="1"/>
+<rect x="630" y="252" width="45.6" height="14" rx="2" fill="rgba(60,42,53,0.05)"/><text x="636.0" y="262" fill="#7A5F70" font-size="7" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">ENTITY</text>
+<text x="632" y="280" fill="#3C2A35" font-size="13.5" font-weight="600" font-family="'Geist', system-ui, sans-serif">ShortcutAction</text>
+<text x="634" y="306.0" fill="#6E5364" font-size="9.2" font-family="'Geist Mono', ui-monospace, monospace"># Id : guid (32 hex)</text>
+<text x="634" y="322.0" fill="#3C2A35" font-size="9.2" font-family="'Geist Mono', ui-monospace, monospace">Name · Description · Category</text>
+<text x="634" y="338.0" fill="#3C2A35" font-size="9.2" font-family="'Geist Mono', ui-monospace, monospace">Type : ActionType (0–9)</text>
+<text x="634" y="354.0" fill="#3C2A35" font-size="9.2" font-family="'Geist Mono', ui-monospace, monospace">Target : string</text>
+<text x="634" y="370.0" fill="#3C2A35" font-size="9.2" font-family="'Geist Mono', ui-monospace, monospace">Arguments? · WorkingDirectory?</text>
+<text x="634" y="386.0" fill="#3C2A35" font-size="9.2" font-family="'Geist Mono', ui-monospace, monospace">Hotkey : &quot;Ctrl+Alt+E&quot;?</text>
+<text x="634" y="402.0" fill="#3C2A35" font-size="9.2" font-family="'Geist Mono', ui-monospace, monospace">Enabled · ShowToast · Favorite</text>
+<text x="634" y="418.0" fill="#3C2A35" font-size="9.2" font-family="'Geist Mono', ui-monospace, monospace">AllowRepeat</text>
+<text x="634" y="434.0" fill="#3C2A35" font-size="9.2" font-family="'Geist Mono', ui-monospace, monospace">Abbreviation? · HttpMethod? · Body?</text>
+<text x="634" y="450.0" fill="#3C2A35" font-size="9.2" font-family="'Geist Mono', ui-monospace, monospace">Schedule · Interval · DailyTime</text>
+<text x="634" y="466.0" fill="#3C2A35" font-size="9.2" font-family="'Geist Mono', ui-monospace, monospace">OnlyInApps? · NotInApps?</text>
+<text x="634" y="482.0" fill="#3C2A35" font-size="9.2" font-family="'Geist Mono', ui-monospace, monospace">RunCount · LastUsedAt · CreatedAt</text>
+<text x="56" y="540" fill="#6E5364" font-size="14" font-style="italic" font-family="'Instrument Serif', Georgia, serif" text-anchor="start">One readable JSON file at %APPDATA%\Keyko\config.json (override with KEYKO_CONFIG_DIR).</text>
+<text x="56" y="560" fill="#6E5364" font-size="14" font-style="italic" font-family="'Instrument Serif', Georgia, serif" text-anchor="start">Enums are stored as numbers; system actions keep the kind name in Target. Stats live on the same shortcut objects.</text>
+<text x="56" y="586" fill="#7A5F70" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">Keyko 1.5 · configuration model</text><text x="944" y="586" fill="#7A5F70" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em" text-anchor="end">diagram-design · keyko skin</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

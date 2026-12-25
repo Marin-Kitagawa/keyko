@@ -110,7 +110,7 @@ public sealed class HotkeyService : IDisposable
             {
                 if (!a.Enabled || a.Gesture is not { } g || g.IsEmpty) continue;
                 var vk = KeyToVk(g.Key);
-                if (vk != 0 && Native.RegisterHotKey(IntPtr.Zero, _nextId, g.ToWin32Modifiers(), vk))
+                if (vk != 0 && Native.RegisterHotKey(IntPtr.Zero, _nextId, g.ToWin32Modifiers(noRepeat: !a.AllowRepeat), vk))
                 {
                     _map[_nextId++] = a;
                     registered++;
