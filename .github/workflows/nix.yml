@@ -44,10 +44,6 @@ jobs:
       - name: Build Keyko for NixOS
         run: nix build .#keyko --print-build-logs --out-link result
 
-      - name: Show generated flake.lock
-        if: always()
-        run: if [ -f flake.lock ]; then cat flake.lock; fi
-
       - name: Smoke-test the binary (CLI + offscreen UI self-test)
         run: |
           result/bin/Keyko help

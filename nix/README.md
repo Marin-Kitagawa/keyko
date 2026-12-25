@@ -84,6 +84,7 @@ Or with Home Manager:
 | File | Purpose |
 | --- | --- |
 | `flake.nix` | Flake outputs: `packages.<system>.keyko` (default), `apps`, `overlays.default`, `nixosModules.default`, `checks`. |
+| `flake.lock` | Pins `nixpkgs` (nixos-unstable rev `cdaea047`, .NET SDK 10.0.405 / runtime 10.0.16) for reproducible builds. |
 | `nix/package.nix` | `buildDotnetModule` derivation: builds `src/Keyko` for Linux, vendors NuGet packages from `nuget-deps.json`, patches native libraries with `autoPatchelfHook`, wraps `Keyko` with the X11/GL/fontconfig runtime libraries, installs the desktop entry and icon. |
 | `nix/module.nix` | NixOS module: `programs.keyko.{enable,package,autostart}`. |
 | `nix/nuget-deps.json` | Locked NuGet dependencies (all packages restored by `dotnet restore` for `linux-x64` and `linux-arm64`, including .NET framework packs). |
