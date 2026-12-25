@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Keyko
+GenericName=Hotkey Launcher
+Comment=Cozy pastel global hotkey launcher
+Exec=@OUT@/bin/Keyko
+Icon=keyko
+Terminal=false
+Categories=Utility;Accessories;
+Keywords=hotkey;launcher;shortcut;snippet;expansion;
+StartupNotify=false

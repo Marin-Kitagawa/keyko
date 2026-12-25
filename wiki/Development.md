@@ -25,6 +25,22 @@ A final job downloads the artifacts and runs `gh release create` (or uploads wit
 
 ![From tag to release artifacts](diagrams/release-pipeline.png)
 
+### NixOS / Nix flake
+
+`flake.nix` + `nix/` package Keyko for NixOS and Nix (`x86_64-linux`, `aarch64-linux`):
+
+| File | Purpose |
+| --- | --- |
+| `flake.nix` | `packages.<system>.keyko` (default), `apps`, `overlays.default`, `nixosModules.default`, `checks` |
+| `nix/package.nix` | `buildDotnetModule` derivation (framework-dependent .NET 10 publish, `EnableWindowsTargeting=true`, `autoPatchelfHook`, X11/GL/fontconfig `runtimeDeps`, desktop entry + icon) |
+| `nix/module.nix` | `programs.keyko.{enable,package,autostart}` NixOS module |
+| `nix/nuget-deps.json` | Locked NuGet package hashes for offline restore on Nix |
+| `nix/keyko.desktop` | Desktop entry template (also reused for the optional XDG autostart entry) |
+| `nix/README.md` | Install, module, overlay and Home Manager snippets; lockfile refresh notes |
+| `.github/workflows/nix.yml` | Separate workflow: builds `.#keyko` with Nix on `ubuntu-latest` and smoke-tests `Keyko help` + `--selftest` under Xvfb |
+
+The Linux/NixOS build is experimental, like the Linux tarball release: global hotkeys, tray and Windows-only overlays are inactive.
+
 ### Tooling
 
 | Tool | Purpose |

@@ -76,6 +76,26 @@ dotnet publish src/Keyko -c Release -r win-x64 --self-contained true \
   -p:EnableCompressionInSingleFile=true -o dist
 ----
 
+*NixOS / Nix* — the repository is a flake with a package, overlay and NixOS module (Linux build; global hotkeys are Windows-only for now):
+
+[source,bash]
+----
+nix run github:Marin-Kitagawa/keyko             # try it without installing
+nix profile install github:Marin-Kitagawa/keyko  # install into your profile
+----
+
+On NixOS, add the flake as an input and enable the module (optionally `programs.keyko.autostart = true`):
+
+[source,nix]
+----
+inputs.keyko.url = "github:Marin-Kitagawa/keyko";
+# in nixosSystem modules:
+#   keyko.nixosModules.default
+#   { programs.keyko.enable = true; }
+----
+
+See link:nix/README.md[NixOS packaging notes] and the link:https://github.com/Marin-Kitagawa/keyko/wiki/Getting-Started[Getting started] wiki page for the full instructions.
+
 IMPORTANT: Windows owns a few combos itself (+Win+L+, +Win+G+, +Win+T+, +Win+Tab+…). Those never reach a launcher; Keyko shows a conflict banner on the Shortcuts page and lists every refused combo in the hotkey doctor on *Insights*.
 
 == ♡ Themes
@@ -303,6 +323,7 @@ src/Keyko/               Avalonia app: App, Models, Services, ViewModels, Views,
   Services/ActionRunner.cs, HotkeyService.cs, ExpansionService.cs, SchedulerService.cs, CliService.cs, ...
 docs/diagrams/           8 Diagram Design sources (.html), png/ exports and build_diagrams.py
 wiki/                    Markdown sources for the GitHub wiki + publish-wiki.ps1
+flake.nix, nix/          NixOS flake package, NixOS module, desktop entry and NuGet lockfile
 screenshots/             app screenshots, theme gallery and mockups-v3/ previews
 design-mockups-v3.html   interactive design gallery (8 mockups) that inspired the themes
 tools/                   IconGen, font samplers, probes, capture helpers

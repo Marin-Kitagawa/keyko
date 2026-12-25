@@ -38,6 +38,28 @@ dotnet publish src/Keyko -c Release -r win-x64 --self-contained true \
   -o dist
 ```
 
+### NixOS / Nix (flake)
+
+The repository is also a Nix flake with a source-built package for `x86_64-linux` and `aarch64-linux`, an overlay and a NixOS module:
+
+```bash
+nix run github:Marin-Kitagawa/keyko              # try it without installing
+nix profile install github:Marin-Kitagawa/keyko   # install into your profile
+```
+
+On NixOS, add the flake input and enable the module:
+
+```nix
+{
+  inputs.keyko.url = "github:Marin-Kitagawa/keyko";
+  # in your nixosSystem modules:
+  #   keyko.nixosModules.default
+  #   { programs.keyko.enable = true; }
+}
+```
+
+`programs.keyko.autostart = true` adds an XDG autostart entry; `programs.keyko.package` overrides the package. The Linux/NixOS build is experimental (UI, themes, config and text expansion work, global hotkeys and tray are Windows-only for now) and Pristina falls back to a system font. Full details, overlay/Home Manager snippets and how to refresh `nix/nuget-deps.json` are in `nix/README.md` in the repository.
+
 ### Repository tour
 
 ```text
@@ -76,7 +98,8 @@ Keyko/
 │   ├── Themes/Glass.axaml       shared styles (typography roles, cards, chips, keycaps)
 │   └── Selftest/                SelftestRunner.cs + LogicChecks.cs
 ├── tools/                       IconGen, FontSampler, FontProbe, HotkeyProbe, capture scripts
-└── .github/workflows/           release-windows / release-linux / release-macos
+├── flake.nix, nix/             NixOS flake, package.nix, module.nix, nuget-deps.json, desktop entry
+└── .github/workflows/           release-windows / release-linux / release-macos / nix
 ```
 
 ### Self-test
