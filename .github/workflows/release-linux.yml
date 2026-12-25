@@ -76,6 +76,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="${GITHUB_REF_NAME}"
+          # actions/checkout fetches the tag as a lightweight ref; re-fetch the annotated tag
+          # object so %(contents) returns the release notes instead of falling back to the commit message.
+          git fetch --force origin "+refs/tags/${TAG}:refs/tags/${TAG}"
           NOTES="$(git tag -l --format='%(contents)' "$TAG")"
           gh release create "$TAG" --title "Keyko $TAG" ${NOTES:+--notes "$NOTES"} artifacts/*/Keyko-*.tar.gz \
             || gh release upload "$TAG" artifacts/*/Keyko-*.tar.gz --clobber
