@@ -81,8 +81,10 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq xvfb
-          cp nix/keyko-nixos.sh tarball/Keyko-nixos
-          chmod +x tarball/Keyko-nixos
+          if [ ! -x tarball/Keyko-nixos ]; then
+            cp nix/keyko-nixos.sh tarball/Keyko-nixos
+            chmod +x tarball/Keyko-nixos
+          fi
           env -u LD_LIBRARY_PATH xvfb-run -a tarball/Keyko-nixos --selftest \
             /tmp/nix-main.png /tmp/nix-editor.png /tmp/nix-settings.png \
             /tmp/nix-about.png /tmp/nix-insights.png
