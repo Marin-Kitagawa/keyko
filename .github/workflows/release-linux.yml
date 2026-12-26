@@ -47,8 +47,10 @@ jobs:
       - name: Package
         run: |
           chmod +x dist/${{ matrix.rid }}/Keyko
+          cp nix/keyko-nixos.sh "dist/${{ matrix.rid }}/Keyko-nixos"
+          chmod +x "dist/${{ matrix.rid }}/Keyko-nixos"
           tar -czf "Keyko-${{ steps.ver.outputs.version }}-${{ matrix.rid }}.tar.gz" \
-            -C dist/${{ matrix.rid }} Keyko \
+            -C dist/${{ matrix.rid }} Keyko Keyko-nixos \
             -C ../../ README.adoc
 
       - uses: actions/upload-artifact@v4

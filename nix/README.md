@@ -79,6 +79,47 @@ Or with Home Manager:
 }
 ```
 
+## Running the standalone Linux tarball on NixOS
+
+The GitHub Linux release tarball is a self-contained .NET bundle built on
+Ubuntu. It looks for ICU (`libicuuc.so` / `libicui18n.so`), `libstdc++`,
+fontconfig, OpenSSL, krb5, lttng-ust, X11 and OpenGL on the conventional Linux
+loader path. On NixOS that path does not exist, so running `./Keyko` directly
+fails with:
+
+```
+Process terminated.
+Couldn't find a valid ICU package installed on the system.
+```
+
+Use one of these instead:
+
+- **Recommended:** install the Nix package (`nix run github:Marin-Kitagawa/keyko`
+  or `nix profile install github:Marin-Kitagawa/keyko`). Its wrapper already
+  points at the NixOS ICU/X11/GL libraries (listed in `runtimeDeps` in
+  `package.nix`).
+- **Tarball:** run `./Keyko-nixos` instead of `./Keyko`. The script ships inside
+  the Linux tarballs, asks Nix for the needed nixpkgs libraries, and starts the
+  binary through the Nix glibc loader with those libraries on the library path.
+  The first run builds/caches `keyko-nixos-libs` under
+  `${XDG_CACHE_HOME:-~/.cache}/keyko/`; later runs reuse it. The older release
+  asset without the script can use `nix/keyko-nixos.sh` from this repository
+  placed next to `Keyko`.
+- **Or point at an existing NixOS library set:**
+
+  ```bash
+  export KEYKO_NIXOS_LIBS=/run/current-system/sw   # any prefix with lib/libicuuc.so and lib/ld-linux-*.so.*
+  ./Keyko-nixos
+  ```
+
+  (and/or `programs.nix-ld.libraries = [ pkgs.icu pkgs.stdenv.cc.cc.lib ... ]`
+  if you already use nix-ld for prebuilt binaries; this is not needed with the
+  flake package or `Keyko-nixos`).
+
+`Keyko-nixos` accepts optional overrides: `KEYKO_BINARY` (binary path),
+`KEYKO_NIXOS_LIBS` (existing library prefix) and `KEYKO_NIXPKGS_FLAKE`
+(nixpkgs flake ref, default `nixpkgs`).
+
 ## Files
 
 | File | Purpose |
@@ -89,6 +130,7 @@ Or with Home Manager:
 | `nix/module.nix` | NixOS module: `programs.keyko.{enable,package,autostart}`. |
 | `nix/nuget-deps.json` | Locked NuGet dependencies (all packages restored by `dotnet restore` for `linux-x64` and `linux-arm64`, including .NET framework packs). |
 | `nix/keyko.desktop` | Desktop entry template (`@OUT@` is replaced by the store path at build time). |
+| `nix/keyko-nixos.sh` | Launcher for the standalone Linux release tarball on NixOS (`./Keyko-nixos`); builds/caches a nixpkgs library set and runs Keyko through the Nix glibc loader. |
 
 ## How the package works
 

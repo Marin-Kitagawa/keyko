@@ -5,8 +5,13 @@
   dotnetCorePackages,
   autoPatchelfHook,
   fontconfig,
+  icu,
   libGL,
+  libkrb5,
+  lttng-ust_2_12,
+  openssl,
   xorg,
+  zlib,
 }:
 
 buildDotnetModule rec {
@@ -41,7 +46,11 @@ buildDotnetModule rec {
   # puts runtimeDeps on LD_LIBRARY_PATH in the wrapper.
   runtimeDeps = [
     fontconfig
+    icu
     libGL
+    libkrb5
+    lttng-ust_2_12
+    openssl
     xorg.libICE
     xorg.libSM
     xorg.libX11
@@ -50,6 +59,7 @@ buildDotnetModule rec {
     xorg.libXfixes
     xorg.libXi
     xorg.libXrandr
+    zlib
   ];
 
   # Keep sibling native libraries in $out/lib/keyko resolvable.

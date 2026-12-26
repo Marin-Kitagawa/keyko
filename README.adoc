@@ -100,7 +100,7 @@ inputs.keyko.url = "github:Marin-Kitagawa/keyko";
 #   { programs.keyko.enable = true; }
 ----
 
-See link:nix/README.md[NixOS packaging notes] and the link:https://github.com/Marin-Kitagawa/keyko/wiki/Getting-Started[Getting started] wiki page for the full instructions.
+On NixOS, prefer `nix run github:Marin-Kitagawa/keyko` or the +Keyko-nixos+ launcher shipped in the Linux tarball instead of running +./Keyko+ directly: the standalone .NET bundle cannot find NixOS's ICU libraries by itself. See link:nix/README.md[NixOS packaging notes] and the link:https://github.com/Marin-Kitagawa/keyko/wiki/Getting-Started[Getting started] wiki page for the full instructions.
 
 IMPORTANT: Windows owns a few combos itself (+Win+L+, +Win+G+, +Win+T+, +Win+Tab+…). Those never reach a launcher; Keyko shows a conflict banner on the Shortcuts page and lists every refused combo in the hotkey doctor on *Insights*.
 

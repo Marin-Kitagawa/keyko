@@ -52,3 +52,37 @@ jobs:
           xvfb-run -a result/bin/Keyko --selftest \
             /tmp/keyko-main.png /tmp/keyko-editor.png /tmp/keyko-settings.png \
             /tmp/keyko-about.png /tmp/keyko-insights.png
+
+  tarball:
+    name: Release tarball via Keyko-nixos (${{ matrix.system }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        system: [x86_64-linux]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: cachix/install-nix-action@v31
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+
+      - name: Download the latest Linux tarball
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p tarball
+          gh release download --pattern '*linux-x64.tar.gz' --dir tarball --clobber
+          tar -xzf tarball/*linux-x64.tar.gz -C tarball
+          ls -l tarball
+
+      - name: Run the tarball through Keyko-nixos under Xvfb
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb
+          cp nix/keyko-nixos.sh tarball/Keyko-nixos
+          chmod +x tarball/Keyko-nixos
+          env -u LD_LIBRARY_PATH xvfb-run -a tarball/Keyko-nixos --selftest \
+            /tmp/nix-main.png /tmp/nix-editor.png /tmp/nix-settings.png \
+            /tmp/nix-about.png /tmp/nix-insights.png
