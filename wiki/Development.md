@@ -36,7 +36,7 @@ A final job downloads the artifacts and runs `gh release create` (or uploads wit
 | `nix/module.nix` | `programs.keyko.{enable,package,autostart}` NixOS module |
 | `nix/nuget-deps.json` | Locked NuGet package hashes for offline restore on Nix |
 | `nix/keyko.desktop` | Desktop entry template (also reused for the optional XDG autostart entry) |
-| `nix/keyko-nixos.sh` | `Keyko-nixos` launcher for the standalone Linux tarball on NixOS (cached nixpkgs library symlinkJoin + Nix glibc loader); shipped in Linux tarballs and tested by the Nix workflow |
+| `nix/keyko-nixos.sh` | `Keyko-nixos` launcher for the standalone Linux tarball on NixOS (cached nixpkgs library symlinkJoin on LD_LIBRARY_PATH); shipped in Linux tarballs and tested by the Nix workflow |
 | `nix/README.md` | Install, module, overlay and Home Manager snippets; lockfile refresh notes |
 | `.github/workflows/nix.yml` | Separate workflow: builds `.#keyko` with Nix on `ubuntu-latest` and smoke-tests `Keyko help` + `--selftest` under Xvfb |
 

@@ -99,10 +99,15 @@ Use one of these instead:
   points at the NixOS ICU/X11/GL libraries (listed in `runtimeDeps` in
   `package.nix`).
 - **Tarball:** run `./Keyko-nixos` instead of `./Keyko`. The script ships inside
-  the Linux tarballs, asks Nix for the needed nixpkgs libraries, and starts the
-  binary through the Nix glibc loader with those libraries on the library path.
+  the Linux tarballs, asks Nix for the needed nixpkgs libraries (ICU, libstdc++,
+  fontconfig, OpenSSL, krb5, zlib, lttng-ust, libGL and X11) and puts them on
+  `LD_LIBRARY_PATH` before starting `Keyko`.
   The first run builds/caches `keyko-nixos-libs` under
-  `${XDG_CACHE_HOME:-~/.cache}/keyko/`; later runs reuse it. The older release
+  `${XDG_CACHE_HOME:-~/.cache}/keyko/`; later runs reuse it. NixOS also needs
+  the FHS ELF interpreter for prebuilt binaries, i.e.
+  `programs.nix-ld.enable = true` (the same prerequisite as for any tarball
+  binary); if it is missing the script tells you to enable nix-ld or use the
+  flake package. The older release
   asset without the script can use `nix/keyko-nixos.sh` from this repository
   placed next to `Keyko`.
 - **Or point at an existing NixOS library set:**
@@ -130,7 +135,7 @@ Use one of these instead:
 | `nix/module.nix` | NixOS module: `programs.keyko.{enable,package,autostart}`. |
 | `nix/nuget-deps.json` | Locked NuGet dependencies (all packages restored by `dotnet restore` for `linux-x64` and `linux-arm64`, including .NET framework packs). |
 | `nix/keyko.desktop` | Desktop entry template (`@OUT@` is replaced by the store path at build time). |
-| `nix/keyko-nixos.sh` | Launcher for the standalone Linux release tarball on NixOS (`./Keyko-nixos`); builds/caches a nixpkgs library set and runs Keyko through the Nix glibc loader. |
+| `nix/keyko-nixos.sh` | Launcher for the standalone Linux release tarball on NixOS (`./Keyko-nixos`); builds/caches a nixpkgs library set (ICU, X11, GL, OpenSSL…) and runs Keyko with it on LD_LIBRARY_PATH. |
 
 ## How the package works
 

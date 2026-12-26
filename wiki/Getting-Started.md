@@ -60,7 +60,7 @@ On NixOS, add the flake input and enable the module:
 
 `programs.keyko.autostart = true` adds an XDG autostart entry; `programs.keyko.package` overrides the package. The Linux/NixOS build is experimental (UI, themes, config and text expansion work, global hotkeys and tray are Windows-only for now) and Pristina falls back to a system font. Full details, overlay/Home Manager snippets and how to refresh `nix/nuget-deps.json` are in `nix/README.md` in the repository.
 
-If you downloaded the standalone Linux tarball instead, run `./Keyko-nixos` (not `./Keyko` directly): the plain tarball binary is an FHS .NET bundle and fails on NixOS with "Couldn't find a valid ICU package installed on the system". `Keyko-nixos` points it at a cached nixpkgs ICU/X11 library set through the Nix glibc loader.
+If you downloaded the standalone Linux tarball instead, run `./Keyko-nixos` (not `./Keyko` directly): the plain tarball binary is an FHS .NET bundle and fails on NixOS with "Couldn't find a valid ICU package installed on the system". `Keyko-nixos` puts a cached nixpkgs ICU/X11/GL/OpenSSL library set on `LD_LIBRARY_PATH` (NixOS also needs an FHS ELF interpreter for prebuilt binaries, e.g. `programs.nix-ld.enable = true`, or just use the flake package).
 
 ### Repository tour
 
